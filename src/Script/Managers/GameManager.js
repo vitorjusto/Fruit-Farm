@@ -9,7 +9,7 @@ import BirdManager from './BirdManager'
 import MissionManager from './MissionManager'
 import {ConvertMoneyNumber} from '../Shareds/Functions/NumberConverter'
 import StatisticsManager from './StatisticsManager'
-
+import { SaveGame, LoadGame } from '../Save/SaveFunctions'
 
 export default class GameManager
 {
@@ -47,12 +47,22 @@ export default class GameManager
 		this.setMoney = setMoney
 		this.AddMoney(1000)
 		this.StatisticsManager = new StatisticsManager()
+
+		this.GameLoaded = false
 	}
 
 	start() 
 	{
+		if(this.GameLoaded)
+			return;
+		LoadGame()
+		setInterval(() => {
+			SaveGame()}, 1000)//300000
+
 		this.running = true;
 		this.loop(0);
+
+		this.GameLoaded = true
 	}
 
   	stop() 

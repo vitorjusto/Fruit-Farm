@@ -11,6 +11,10 @@ export default class DogManager
 	Cooldown = 0
 	MaxCooldown = 10
 
+	UpgradePriceBase = 1
+	ClickValueBase = 10
+	MaxClickAmountBase = 10
+
 	constructor(context, canvas)
 	{
 		this.context = context
@@ -37,14 +41,15 @@ export default class DogManager
 
 		this.X = 20
 		this.Y = 490
-		this.DogToyCoolDown  = 0;
+
+		this.DogToyExpireDate = new Date(0)
+		this.UpdateData()
 	}
 
 	Update(deltaTime)
 	{
 		if(this.IsDogToyActivated())
 		{
-			this.DogToyCoolDown -= deltaTime;
 			this.context.drawImage(this.toyImage, 70, 530, 32, 32);
 		}
 
@@ -72,15 +77,20 @@ export default class DogManager
 			return;
 
 		gameManager.StatisticsManager.GlobalStats.TotalDogUpgrades += 1
-		gameManager.setMoney(gameManager.money - this.UpgradePrice)
+		gameManager.AddMoney(-this.UpgradePrice)
 
-		this.UpgradePrice += 1
-		this.ClickValue += 1
-		this.MaxClickAmount += 1
 		this.Level += 1
+		this.UpdateData()
 
 		if(this.Level == 25)
 			this.BranchUpgrade = GetBranchUpgradeCollection(this.BranchUpgradeId)
+	}
+
+	UpdateData()
+	{
+		this.UpgradePrice = this.UpgradePriceBase + this.Level
+		this.ClickValue = this.ClickValueBase + this.Level
+		this.MaxClickAmount = this.MaxClickAmountBase + this.Level
 	}
 
 	PetDog()
@@ -109,25 +119,26 @@ export default class DogManager
 	Reset()
 	{
 		this.Level = 0
-		this.UpgradePrice = 1
 
 		this.BranchUpgradeId = 1
 		this.BranchUpgrade = null
 		
-		this.ClickValue = 10
+		this.UpdateData()
+		
 		this.ClickAmount = 10
-		this.MaxClickAmount = 10
 		this.Cooldown = 0
 		this.MaxCooldown = 10
 	}
 
 	ActivateDogToy()
 	{
-		this.DogToyCoolDown += 7200;
+		const currentDate = new Date();
+		currentDate.setHours(currentDate.getHours() + 3);
+		this.DogToyExpireDate = currentDate;
 	}
 
 	IsDogToyActivated()
-	{
-		return this.DogToyCoolDown > 0;
+	{ 
+		return new Date(this.DogToyExpireDate) > new Date();
 	}
 }

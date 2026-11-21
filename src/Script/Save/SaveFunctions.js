@@ -1,0 +1,51 @@
+import { gameManager } from "../../App"
+import { SaveData } from "../Save/SaveData";
+
+export function SaveGame()
+{
+	var saveData = GetSaveData()
+
+	localStorage.setItem('saveData', JSON.stringify(saveData));
+
+	const saved = JSON.parse(localStorage.getItem('saveData'));
+	console.log("saved");
+	console.log(saved);
+}
+
+
+export function LoadGame()
+{
+	try {
+		const saved = JSON.parse(localStorage.getItem('saveData'));
+		LoadData(saved); // "Ana"
+
+		console.log("loaded");
+		console.log(saved);
+	} catch (error) {
+		console.log("load failed");
+		console.log(error);
+	}
+}
+
+
+function GetSaveData()
+{
+	var saveData = new SaveData()
+	
+	//DogManager
+	//TODO: Add branchUpgradeId
+	saveData.DogData.Level = gameManager.DogManager.Level
+	saveData.DogData.BranchUpgrade = gameManager.DogManager.BranchUpgrade
+	saveData.DogData.DogToyExpireDate = gameManager.DogManager.DogToyExpireDate
+
+	return saveData
+}
+
+function LoadData(saveData)
+{
+
+	//DogManager
+	gameManager.DogManager.Level = saveData.DogData.Level
+	gameManager.DogManager.BranchUpgrade = saveData.DogData.BranchUpgrade
+	gameManager.DogManager.DogToyExpireDate = saveData.DogData.DogToyExpireDate
+}
