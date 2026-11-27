@@ -7,6 +7,8 @@ export default class BeeManager
 	Cooldown = 0
 	MaxCooldown = 2
 
+	UpgradePriceBase = 10;
+	MaxCooldownBase = 2;
 	constructor(context, canvas)
 	{
 		this.context = context
@@ -23,12 +25,12 @@ export default class BeeManager
     	  console.log(e)
     	};
 
-		this.CoffeCooldown = 0;
+		this.CoffeExpireDate = new Date(0)
 	}
 
 	IsCoffeActivated()
 	{
-		return this.CoffeCooldown > 0;
+		return new Date(this.CoffeExpireDate) > new Date();
 	}
 
 	Update(deltaTime)
@@ -69,8 +71,7 @@ export default class BeeManager
 		gameManager.StatisticsManager.GlobalStats.TotalBeesUpgrades += 1
 		gameManager.setMoney(gameManager.money - this.UpgradePrice)
 
-		this.UpgradePrice += 1
-		this.MaxCooldown -= 0.01
+		this.UpdateData()
 		this.Level += 1
 
 		if(this.Level == 25)
@@ -79,20 +80,27 @@ export default class BeeManager
 			this.BranchUpgrade = GetBranchUpgradeCollection(this.BranchUpgradeId)
 	}
 
+	UpdateData()
+	{
+		this.UpgradePrice = this.UpgradePriceBase + this.Level
+		this.MaxCooldown = this.MaxCooldownBase - (this.Level * 0.01)
+	}
+
 	Reset()
 	{
 		this.Level = 0
-		this.UpgradePrice = 1
 
 		this.BranchUpgradeId = 1
 		this.BranchUpgrade = null
 
 		this.Cooldown = 0
-		this.MaxCooldown = 2
+		this.UpdateData()
 	}
 
 	ActivateCoffe()
 	{
-		this.CoffeCooldown = 7200;
+		const currentDate = new Date();
+		currentDate.setHours(currentDate.getHours() + 2);
+		this.CoffeExpireDate = currentDate;
 	}
 }

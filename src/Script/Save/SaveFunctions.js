@@ -38,14 +38,28 @@ function GetSaveData()
 	saveData.DogData.BranchUpgrade = gameManager.DogManager.BranchUpgrade
 	saveData.DogData.DogToyExpireDate = gameManager.DogManager.DogToyExpireDate
 
+	saveData.BeeData.Level = gameManager.BeeManager.Level
+	saveData.BeeData.BranchUpgrade = gameManager.BeeManager.BranchUpgrade
+	saveData.BeeData.CoffeExpireDate = gameManager.BeeManager.CoffeExpireDate
+	saveData.BeeData.BranchUpgradeId = gameManager.BeeManager.BranchUpgradeId
+
 	return saveData
 }
 
 function LoadData(saveData)
 {
 
-	//DogManager
+	//Dog Manager
+	//TODO: Add branchUpgradeId
 	gameManager.DogManager.Level = saveData.DogData.Level
 	gameManager.DogManager.BranchUpgrade = saveData.DogData.BranchUpgrade
 	gameManager.DogManager.DogToyExpireDate = saveData.DogData.DogToyExpireDate
+	gameManager.DogManager.UpdateData()
+	
+	//Bee Manager
+	gameManager.BeeManager.Level = saveData.BeeData.Level
+	gameManager.BeeManager.BranchUpgrade = saveData.BeeData.BranchUpgrade
+	gameManager.BeeManager.CoffeExpireDate = saveData.BeeData.CoffeExpireDate
+	gameManager.BeeManager.BranchUpgradeId = saveData.BeeData.BranchUpgradeId
+	gameManager.BeeManager.UpdateData()
 }
