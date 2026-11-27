@@ -19,38 +19,50 @@ export default class TreeManager
 		this.SellingPriceModifier = 1
 		this.UpgradePriceModifier = 1
 		this.ManureCooldown = 0;
+
+    	this.imgCope = new Image();
+   		this.imgCope.src = `/assets/Tree/Cope.png`;
+    	this.imgCope.onload = () => {
+
+    	};
+    	this.imgCope.onerror = (e) => {
+    	  console.log(e)
+    	};
+
+    	this.imgBranch = new Image();
+   		this.imgBranch.src = `/assets/Tree/Branch.png`;
+    	this.imgBranch.onload = () => {
+
+    	};
+    	this.imgBranch.onerror = (e) => {
+    	  console.log(e)
+    	};
 	}
 
 	Update(deltaTime)
 	{
-		//Draw tree trunk ground
-		var trunkSize = 80
-		this.context.fillStyle = "brown"
-    	this.context.fillRect(((this.canvas.width) / 2) - (trunkSize / 2), 150, trunkSize, 1000);
+		this.context.drawImage(this.imgBranch, ((this.canvas.width) / 2) - (this.imgBranch.width * 2), 110, this.imgBranch.width * 4, this.imgBranch.height * 4);
 
-		//Draw tree cope
-		var copeWidth = 800
-
-		this.SetCurrentSeasonColor()
-    	this.context.fillRect(((this.canvas.width) / 2) - (copeWidth / 2), 80, copeWidth, 300);
+		this.context.drawImage(this.imgCope, ((this.canvas.width) / 2) - (this.imgCope.width * 2), 110, this.imgCope.width * 4, this.imgCope.height * 4);
 
 		//Draw ground
+		this.context.fillStyle = this.GetCurrentSeasonColor()
     	this.context.fillRect(0, (this.canvas.height) - 60, this.canvas.width, 280);
 
 		if(this.IsManureActive())
 			this.ManureCooldown -= deltaTime
 	}
 
-	SetCurrentSeasonColor()
+	GetCurrentSeasonColor()
 	{
 		if(gameManager.PrestigeManager.CurrentSeason == ESeason.Summer)
-			this.context.fillStyle = "rgb(0, 255, 0)"
+			return "rgba(0, 255, 0, 1)"
 		else if(gameManager.PrestigeManager.CurrentSeason == ESeason.Fall)
-			this.context.fillStyle = "rgb(255, 123, 0)"
+			return "rgb(255, 123, 0)"
 		else if(gameManager.PrestigeManager.CurrentSeason == ESeason.Winter)
-			this.context.fillStyle = "rgb(199, 236, 255)"
+			return "rgb(199, 236, 255)"
 		else if(gameManager.PrestigeManager.CurrentSeason == ESeason.Spring)
-			this.context.fillStyle = "rgb(240, 53, 215)"
+			return "rgb(240, 53, 215)"
 	}
 
 	Upgrade()

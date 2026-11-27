@@ -32,12 +32,12 @@ export default class GameManager
     	if (!this.context) throw new Error("Canvas 2D not avaliable");
 		
 		this.context.imageSmoothingEnabled = false;
+		this.PrestigeManager = new PrestigeManager()
 		this.skyManager = new BackgroundManager(this.context, this.canvas)
 		this.treeManager = new TreeManager(this.context, this.canvas)
 		this.DogManager = new DogManager(this.context, this.canvas)
 		this.BeeManager = new BeeManager(this.context, this.canvas)
 		this.BirdManager = new BirdManager(this.context, this.canvas)
-		this.PrestigeManager = new PrestigeManager()
 		this.MissionManager = new MissionManager()
 
 		this.fruitManager = new FruitManager(this.context, this.canvas)
