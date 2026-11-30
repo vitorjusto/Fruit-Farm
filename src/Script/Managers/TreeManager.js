@@ -43,7 +43,11 @@ export default class TreeManager
 	{
 		this.context.drawImage(this.imgBranch, ((this.canvas.width) / 2) - (this.imgBranch.width * 2), 110, this.imgBranch.width * 4, this.imgBranch.height * 4);
 
-		this.context.drawImage(this.imgCope, ((this.canvas.width) / 2) - (this.imgCope.width * 2), 110, this.imgCope.width * 4, this.imgCope.height * 4);
+		var branchUpgradeId = 3
+		var sx = Math.floor((branchUpgradeId - 1)% 4) * 250
+		var sy = Math.floor((branchUpgradeId - 1)/ 4) * 110
+
+		this.context.drawImage(this.imgCope, sx, sy, 250, 110, ((this.canvas.width) / 2) - 500, 110, 1000, 440);
 
 		//Draw ground
 		this.context.fillStyle = this.GetCurrentSeasonColor()

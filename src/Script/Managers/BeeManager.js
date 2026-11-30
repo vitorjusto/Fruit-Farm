@@ -41,7 +41,7 @@ export default class BeeManager
 		if(!this.ImageLoaded)
 			return;
 
-    	this.context.drawImage(this.image, 480, 340, 128, 128);
+    	this.context.drawImage(this.image, 460, 350, 128, 128);
 
 		this.Cooldown -= deltaTime * (this.IsCoffeActivated()?2:1)
 
