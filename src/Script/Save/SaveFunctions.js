@@ -56,6 +56,13 @@ function GetSaveData()
 	saveData.ItemsData.HoneyCount = gameManager.ItemManager.HoneyCount
 	saveData.ItemsData.ManureCount = gameManager.ItemManager.ManureCount
 
+	saveData.SeedData.GreenSeed = gameManager.seedManager.greenSeed
+	saveData.SeedData.OrangeSeed = gameManager.seedManager.orangeSeed
+	saveData.SeedData.BlueSeed = gameManager.seedManager.blueSeed
+	saveData.SeedData.PinkSeed = gameManager.seedManager.pinkSeed
+	saveData.SeedData.GoldSeed = gameManager.seedManager.goldSeed
+	saveData.SeedData.RareSeed = gameManager.seedManager.rareSeed
+
 	return saveData
 }
 
@@ -90,4 +97,11 @@ function LoadData(saveData)
 	gameManager.ItemManager.FertilizerCount = saveData.ItemsData.FertilizerCount
 	gameManager.ItemManager.HoneyCount = saveData.ItemsData.HoneyCount
 	gameManager.ItemManager.ManureCount = saveData.ItemsData.ManureCount
+
+	gameManager.seedManager.SetGreenSeed(saveData.SeedData.GreenSeed)
+	gameManager.seedManager.SetOrangeSeed(saveData.SeedData.OrangeSeed)
+	gameManager.seedManager.SetBlueSeed(saveData.SeedData.BlueSeed)
+	gameManager.seedManager.SetPinkSeed(saveData.SeedData.PinkSeed)
+	gameManager.seedManager.SetGoldSeed(saveData.SeedData.GoldSeed)
+	gameManager.seedManager.SetRareSeed(saveData.SeedData.RareSeed)
 }

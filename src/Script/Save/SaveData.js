@@ -7,6 +7,7 @@ export class SaveData
 		this.BeeData = new BeeSaveData
 		this.BirdData = new BirdSaveData
 		this.ItemsData = new ItemsSaveData
+		this.SeedData = new SeedsSaveData
 		this.SaveDate = new Date()
 	}
 
@@ -61,4 +62,18 @@ export class ItemsSaveData
 	FertilizerCount;
 	HoneyCount;
 	ManureCount;
+}
+
+export class SeedsSaveData
+{
+	constructor()
+	{
+	}
+
+	GreenSeed
+	OrangeSeed
+	BlueSeed
+	PinkSeed
+	GoldSeed
+	RareSeed
 }
