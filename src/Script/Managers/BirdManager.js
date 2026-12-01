@@ -18,7 +18,11 @@ export default class BirdManager
 		this.Level = 0
 		this.BranchUpgradeId = 1
 
-		this.BirdFoodTimer = 0;//in Seconds
+		this.BaseUpgradePrice = 1
+		this.BaseSeedsAmount = 1
+		this.BaseMaxCooldown = 100
+
+		this.BirdFoodTimer = new Date(0);
     	this.image = new Image();
    		this.image.src = `/assets/Item/BirdFood.png`;
     	this.image.onload = () => {
@@ -40,7 +44,6 @@ export default class BirdManager
 
 		if(this.IsBirdFoodActiveted())
 		{
-			this.BirdFoodTimer-=deltaTime;
     		this.context.drawImage(this.image, 1100, 480, 64, 64);
 		}
 
@@ -53,7 +56,7 @@ export default class BirdManager
 
 	IsBirdFoodActiveted()
 	{
-		return this.BirdFoodTimer > 0;
+		return new Date(this.BirdFoodTimer) > new Date();
 	}
 
 	SpawnBird()
@@ -88,17 +91,24 @@ export default class BirdManager
 		gameManager.StatisticsManager.GlobalStats.TotalBirdsUpgrades += 1
 		gameManager.setMoney(gameManager.money - this.UpgradePrice)
 
-		this.UpgradePrice += 1
-		this.maxCooldown -= 1
-		this.SeedsAmount += 1
 		this.Level += 1
-
+		this.UpdateData()
+		
 		if(this.Level == 25)
 			this.BranchUpgrade = GetBranchUpgradeCollection(this.BranchUpgradeId)
 	}
 
+	UpdateData()
+	{
+		this.UpgradePrice = this.BaseUpgradePrice * this.Level
+		this.maxCooldown = this.BaseMaxCooldown - this.Level
+		this.SeedsAmount = this.BaseSeedsAmount * this.Level
+	}
+
 	ActivateBirdFood()
 	{
-		this.BirdFoodTimer = 7200;//7200 seconds = 2 hours
+		const currentDate = new Date();
+		currentDate.setHours(currentDate.getHours() + 2);
+		this.BirdFoodTimer = currentDate;
 	}
 }

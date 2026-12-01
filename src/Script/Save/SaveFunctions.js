@@ -43,6 +43,11 @@ function GetSaveData()
 	saveData.BeeData.CoffeExpireDate = gameManager.BeeManager.CoffeExpireDate
 	saveData.BeeData.BranchUpgradeId = gameManager.BeeManager.BranchUpgradeId
 
+	saveData.BirdData.Level = gameManager.BirdManager.Level
+	saveData.BirdData.BranchUpgrade = gameManager.BirdManager.BranchUpgrade
+	saveData.BirdData.BirdFoodTimer = gameManager.BirdManager.BirdFoodTimer
+	saveData.BirdData.BranchUpgradeId = gameManager.BirdManager.BranchUpgradeId
+
 	return saveData
 }
 
@@ -62,4 +67,11 @@ function LoadData(saveData)
 	gameManager.BeeManager.CoffeExpireDate = saveData.BeeData.CoffeExpireDate
 	gameManager.BeeManager.BranchUpgradeId = saveData.BeeData.BranchUpgradeId
 	gameManager.BeeManager.UpdateData()
+
+	//Bird Manager
+	gameManager.BirdManager.Level = saveData.BirdData.Level
+	gameManager.BirdManager.BranchUpgrade = saveData.BirdData.BranchUpgrade
+	gameManager.BirdManager.BirdFoodTimer = saveData.BirdData.BirdFoodTimer
+	gameManager.BirdManager.BranchUpgradeId = saveData.BirdData.BranchUpgradeId
+	gameManager.BirdManager.UpdateData()
 }

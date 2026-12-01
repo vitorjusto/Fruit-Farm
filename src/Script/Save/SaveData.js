@@ -5,6 +5,7 @@ export class SaveData
 	{
 		this.DogData = new DogSaveData
 		this.BeeData = new BeeSaveData
+		this.BirdData = new BirdSaveData
 		this.SaveDate = new Date()
 	}
 
@@ -31,4 +32,17 @@ export class BeeSaveData
 	CoffeExpireDate
 	Level;
 	BranchUpgrade;
+	BranchUpgradeId;
+}
+
+export class BirdSaveData
+{
+	constructor()
+	{
+	}
+
+	BirdFoodTimer;
+	Level;
+	BranchUpgrade;
+	BranchUpgradeId;
 }
