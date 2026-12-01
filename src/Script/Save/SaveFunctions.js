@@ -48,6 +48,14 @@ function GetSaveData()
 	saveData.BirdData.BirdFoodTimer = gameManager.BirdManager.BirdFoodTimer
 	saveData.BirdData.BranchUpgradeId = gameManager.BirdManager.BranchUpgradeId
 
+	saveData.ItemsData.BirdFoodCount = gameManager.ItemManager.BirdFoodCount
+	saveData.ItemsData.ButterflyCount = gameManager.ItemManager.ButterflyCount
+	saveData.ItemsData.CoffeCount = gameManager.ItemManager.CoffeCount
+	saveData.ItemsData.DogToyCount = gameManager.ItemManager.DogToyCount
+	saveData.ItemsData.FertilizerCount = gameManager.ItemManager.FertilizerCount
+	saveData.ItemsData.HoneyCount = gameManager.ItemManager.HoneyCount
+	saveData.ItemsData.ManureCount = gameManager.ItemManager.ManureCount
+
 	return saveData
 }
 
@@ -74,4 +82,12 @@ function LoadData(saveData)
 	gameManager.BirdManager.BirdFoodTimer = saveData.BirdData.BirdFoodTimer
 	gameManager.BirdManager.BranchUpgradeId = saveData.BirdData.BranchUpgradeId
 	gameManager.BirdManager.UpdateData()
+
+	gameManager.ItemManager.BirdFoodCount = saveData.ItemsData.BirdFoodCount
+	gameManager.ItemManager.ButterflyCount = saveData.ItemsData.ButterflyCount
+	gameManager.ItemManager.CoffeCount = saveData.ItemsData.CoffeCount
+	gameManager.ItemManager.DogToyCount = saveData.ItemsData.DogToyCount
+	gameManager.ItemManager.FertilizerCount = saveData.ItemsData.FertilizerCount
+	gameManager.ItemManager.HoneyCount = saveData.ItemsData.HoneyCount
+	gameManager.ItemManager.ManureCount = saveData.ItemsData.ManureCount
 }

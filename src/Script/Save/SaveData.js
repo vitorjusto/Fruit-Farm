@@ -6,6 +6,7 @@ export class SaveData
 		this.DogData = new DogSaveData
 		this.BeeData = new BeeSaveData
 		this.BirdData = new BirdSaveData
+		this.ItemsData = new ItemsSaveData
 		this.SaveDate = new Date()
 	}
 
@@ -45,4 +46,19 @@ export class BirdSaveData
 	Level;
 	BranchUpgrade;
 	BranchUpgradeId;
+}
+
+export class ItemsSaveData
+{
+	constructor()
+	{
+	}
+
+	BirdFoodCount;
+	ButterflyCount;
+	CoffeCount;
+	DogToyCount;
+	FertilizerCount;
+	HoneyCount;
+	ManureCount;
 }
