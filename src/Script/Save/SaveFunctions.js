@@ -8,8 +8,8 @@ export function SaveGame()
 	localStorage.setItem('saveData', JSON.stringify(saveData));
 
 	const saved = JSON.parse(localStorage.getItem('saveData'));
-	console.log("saved");
-	console.log(saved);
+	// console.log("saved");
+	// console.log(saved);
 }
 
 

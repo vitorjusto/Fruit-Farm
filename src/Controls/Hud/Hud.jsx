@@ -63,6 +63,11 @@ export default function Hud({money, greenSeed, orangeSeed, blueSeed, pinkSeed, g
 						  
 						  if(button)
 							button.addEventListener('click', () => {gameManager.MissionManager.ClaimReward(3); onMissionClick()});
+
+		  				  button = document.getElementById('button4')
+						  
+						  if(button)
+							button.addEventListener('click', () => {gameManager.MissionManager.ClaimGift()});
 		  				}
 				  });
 	}

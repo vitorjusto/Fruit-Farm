@@ -40,6 +40,10 @@
   --Store-Button-Color-Afternoon-Hover: #ffb833;
   --Store-Button-Color-Night-Hover: #5c5ce6;
 
+  --Screen-Display-Background: rgb(30, 30, 50);
+  --Screen-Display-Light: rgb(128, 255, 255);
+  --Screen-Display-Shadow: rgba(0, 0, 0, 0.3);
+
   user-select: none;
   font-family: "Caveat Brush", Times, serif;
 }
