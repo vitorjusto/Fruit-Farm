@@ -1,55 +1,128 @@
 import BranchUpgradeCollection from '../Entities/BranchUpgradeCollection'
 import BranchUpgrade from '../Entities/BranchUpgrade'
+import { ERewardTableID } from '../../Birds/BirdBranchUpgrade.Js';
 
-export function ChangeBirdBranchUpgrade(dogManager, id)
+export function ChangeBirdBranchUpgrade(birdManager, id)
 {
-	dogManager.BranchUpgradeId = id
-	dogManager.BranchUpgrade = null;
+	birdManager.BranchUpgradeId = id
+	birdManager.BranchUpgrade = null;
 
-	// if(id == 2)//More BIG
-	// {
-	// 	fruitSpawner.MaxSpawnCooldown *= 3
-	// 	fruitSpawner.MaxSize /= 2
-	// 	fruitSpawner.SellingPrice *= 3
-	// }else if(id == 3)//More Delicius
-	// {
-	// 	fruitSpawner.SellingPrice *= 1.5
-	// 	fruitSpawner.UpgradePrice *= 1.5
-	// }else if(id == 4)//More Genetic
-	// {
-	// 	fruitSpawner.MaxSpawnCooldown /= 1.5
-	// 	fruitSpawner.MaxSize *= 2
-	// 	fruitSpawner.SellingPrice /= 1.5
-	// }
+	if(id == 2)//More Fat
+	{
+		birdManager.BirdHp = 6
+		birdManager.SeedAmountModifier *= 4
+		birdManager.SpeedModifier *= 0.5
+	}else if(id == 3)//More Fast
+	{
+		birdManager.SpeedModifier *= 3
+		birdManager.BaseMaxCooldown /= 2
+		birdManager.SeedAmountModifier *= 2
+	}else if(id == 4)//More Rich
+	{
+		birdManager.BaseMaxCooldown *= 3
+		birdManager.SeedAmountModifier *= 3
+	}
+
+	// * Gen 2
+	// * Id: 2
+
+	if(id == 5)//More Hungry
+	{
+		birdManager.SeedAmountModifier *= 2
+		birdManager.BaseMaxCooldown *= 2
+	}else if(id == 6)//More Faterer
+	{
+		birdManager.BirdHp = 10
+		birdManager.SeedAmountModifier *= 3
+		birdManager.SpeedModifier *= 0.5
+	}else if(id == 7)//More Imprisoned
+	{
+		birdManager.BirdHp = 3
+		birdManager.BranchUpgradeData.IsImprisoned = true
+	}
+
+	// * Gen 2
+	// * Id: 3
+
+	if(id == 8)//More Seed
+	{
+		birdManager.BranchUpgradeData.SeedMultiplier *= 2
+	}else if(id == 9)//More Money
+	{
+		birdManager.BranchUpgradeData.MoneyMultiplier *= 2
+		for (const item of birdManager.BranchUpgradeData.RewardTable) 
+		{
+			if(item == ERewardTableID.Money)
+			{
+				item.Chance *= 2
+			}else
+				item.Chance /= 2
+		}
+	}else if(id == 10)//More Power
+	{
+		birdManager.BranchUpgradeData.IsPowered = true
+	}
+
+	// * Gen 2
+	// * Id: 4
+	if(id == 11)//More Gold
+	{
+		for (const item of birdManager.BranchUpgradeData.RewardTable) 
+		{
+			if(item == ERewardTableID.GoldSeed)
+			{
+				item.Chance *= 3
+			}else if(item != ERewardTableID.Money)
+				item.Chance /= 3
+		}
+	}else if(id == 12)//More Variety
+	{
+		for (const item of birdManager.BranchUpgradeData.RewardTable) 
+		{
+			if(item != ERewardTableID.Money)
+				item.Chance = 30
+		}
+	}else if(id == 13)//More Power
+	{
+		birdManager.SeedAmountModifier *= 3
+		for (const item of birdManager.BranchUpgradeData.RewardTable) 
+		{
+			if(item == ERewardTableID.GreenSeed || item == ERewardTableID.OrangeSeed || item == ERewardTableID.BlueSeed || item == ERewardTableID.PinkSeed )
+				item.Chance *= 4
+			else
+				item.Chance /= 3
+		}
+	}
+
+	birdManager.UpdateData()
 }
 
 export function GetBranchUpgradeCollection(id)
 {
 	if(id == 1)
 		return new BranchUpgradeCollection(
-								new BranchUpgrade(2, "More Color", "Gives more money."),
-								new BranchUpgrade(3, "More beatiful", "Occasionally, some butterflies may appear and increase the amount of money he can give."),
-								new BranchUpgrade(4, "More Safe", "the selling price of the flower increases."),
+								new BranchUpgrade(2, "More Fat", "Reduces speed and quadruples the reward. Requires 6 clicks to defeat."),
+								new BranchUpgrade(3, "More Fast", "Reduces the bird's spawn cooldown but increases its speed and increases the reward."),
+								new BranchUpgrade(4, "More Rich", "Increases spawn cooldown and gives more reward."),
 							)
 	
 	// * Gen 2
-	
 	if(id == 2)
 		return new BranchUpgradeCollection(
-								new BranchUpgrade(5, "More Good-looking", "Slightly increases the money received and slightly deceases the upgrade price"),
-								new BranchUpgrade(6, "More Colorful", "Gives even more money."),
-								new BranchUpgrade(7, "More Shiny", "The upgrade price decreases."),
+								new BranchUpgrade(5, "More Hungry", "Increases the reward and the cooldown time."),
+								new BranchUpgrade(6, "More Faterer", "Reduces speed and triples the reward. Requires 10 clicks to defeat."),
+								new BranchUpgrade(7, "More Imprisoned", "The bird splits into 3 upon defeat; you must kill the smaller birds to obtain the reward."),
 							)
 	if(id == 3)
 		return new BranchUpgradeCollection(
-								new BranchUpgrade(8, "More Help", "The butterflies have an efficiency of x3, and the flowers next to them have an efficiency of x1.5."),
-								new BranchUpgrade(9, "More Storage", "Allows more than one butterfly on the flower."),
-								new BranchUpgrade(10, "More Influencer", "flowers placed next to this flower receive a 1.5x money buff."),
+								new BranchUpgrade(8, "More Seed", "Gives 2x the seeds"),
+								new BranchUpgrade(9, "More Money", "Gives more money."),
+								new BranchUpgrade(10, "More Power", "The collected fruits gives 5x more money when you kill the bird."),
 							)
 	if(id == 4)
 		return new BranchUpgradeCollection(
-								new BranchUpgrade(11, "More Color", "The selling price of the other flowers increases."),
-								new BranchUpgrade(12, "More Artificial", "The purchase price of the other flowers decreases."),
-								new BranchUpgrade(13, "More Safer", "The selling price of the flower is doubled."),
+								new BranchUpgrade(11, "More Gold", "Increases the reward of gold seeds and decreases the reward of other seeds"),
+								new BranchUpgrade(12, "More Variety", "All seeds have the same spawn rate."),
+								new BranchUpgrade(13, "More Season", "Increases the quantity of seasonal seeds and reward rate, while decreasing other types of seeds and money."),
 							)
 }

@@ -46,6 +46,18 @@ export default class FruitManager
 		return total;
 	}
 
+	// * Get fruits already harvested in the same frame, use this when you need apply fruit price modifier when the fruit is alread collected in the same frame
+	GetTotalHarvestedFruits()
+	{
+		var total = 0
+
+		this.FruitsSpawners.forEach(element => {
+			total += element.FruitsHarvestedBuffer.length * element.GetSellingPrice()
+		});
+
+		return total;
+	}
+
 	Reset()
 	{
 		this.FruitsSpawners = []

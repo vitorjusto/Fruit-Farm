@@ -85,6 +85,7 @@ export default class PrestigeManager
 		gameManager.DogManager.Reset()
 		gameManager.BeeManager.Reset()
 		gameManager.treeManager.Reset()
+		gameManager.BirdManager.Reset()
 
 		gameManager.Reset()
 

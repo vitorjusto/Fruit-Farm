@@ -286,7 +286,7 @@ export default function UtilityStoreBaseContainer()
 		setSelectUpgradeAction(() => onBirdUpgrade)
 
 		setSelectedBranchUpgrade(gameManager.BirdManager.BranchUpgrade)
-		setSelectedBranchUpgradeAction(() => (id) => ChangeBirdBranchUpgrade(gameManager.BirdManager, id))
+		setSelectedBranchUpgradeAction(() => (id) =>{ ChangeBirdBranchUpgrade(gameManager.BirdManager, id); onBirdSelected()})
 
 		setSelectedOnItemUsed(() => () =>  {
 			if(gameManager.BirdManager.IsBirdFoodActiveted())

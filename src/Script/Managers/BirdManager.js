@@ -1,6 +1,7 @@
 import Bird from "../Birds/Bird"
 import { GetBranchUpgradeCollection } from '../../Script/BranchUpgrade/Functions/BirdBranchUpgrade'
 import { gameManager } from "../../App";
+import BirdBranchUpgrade from "../Birds/BirdBranchUpgrade.Js";
 
 export default class BirdManager
 {
@@ -12,15 +13,18 @@ export default class BirdManager
 
 		this.maxCooldown = 100;
 		this.cooldown = this.maxCooldown;
-		this.SeedsAmount = 1;
+		this.SeedsAmount = 2;
 		this.Birds = [];
 		this.UpgradePrice = 10
-		this.Level = 0
+		this.Level = 1
 		this.BranchUpgradeId = 1
 
 		this.BaseUpgradePrice = 1
-		this.BaseSeedsAmount = 1
+		this.BaseSeedsAmount = 2
 		this.BaseMaxCooldown = 100
+		this.SeedAmountModifier = 1
+		this.BirdHp = 1
+		this.SpeedModifier = 1
 
 		this.BirdFoodTimer = new Date(0);
     	this.image = new Image();
@@ -31,6 +35,16 @@ export default class BirdManager
     	this.image.onerror = (e) => {
     	  console.log(e)
     	};
+
+		this.LoadImage()
+		this.BranchUpgradeData = new BirdBranchUpgrade()
+	}
+
+	
+	LoadImage()
+	{
+		this.Images = [`/assets/Birds/BlueBird.png`, `/assets/Birds/RedBird.png`]
+
 	}
 
 	Update(deltaTime)
@@ -61,10 +75,24 @@ export default class BirdManager
 
 	SpawnBird()
 	{
-		var xspeed = (150 + (Math.random() * 300)) * (Math.random() > 0.5? 1: -1)
+		var xspeed = (150 + (Math.random() * 300)) * (Math.random() > 0.5? 1: -1) * this.SpeedModifier
 		var x = xspeed < 0?this.canvas.width + 120:-120
 
-		this.Birds.push(new Bird(this.context, this.canvas, x, 100 + (Math.random() * 200), xspeed, (40 * Math.random()) - 20))
+		var yspeed = ((40 * Math.random()) - 20 ) * this.SpeedModifier
+		var y = 100 + (Math.random() * 200)
+
+		this.Birds.push(new Bird(this.context,
+								 this.canvas,
+								 x, 
+								 y, 
+								 xspeed, 
+								 yspeed, 
+								 this.Images[Math.floor(Math.random() * this.Images.length)],
+								 this.BirdHp,
+								 this.BranchUpgradeId,
+								 this.SeedsAmount,
+								 this.BranchUpgradeData.IsImprisoned
+								))
 	}
 
 	VerifyClick(event)
@@ -96,13 +124,30 @@ export default class BirdManager
 		
 		if(this.Level == 25)
 			this.BranchUpgrade = GetBranchUpgradeCollection(this.BranchUpgradeId)
+		if(this.Level == 50)
+			this.BranchUpgrade = GetBranchUpgradeCollection(this.BranchUpgradeId)
 	}
 
 	UpdateData()
 	{
-		this.UpgradePrice = this.BaseUpgradePrice * this.Level
-		this.maxCooldown = this.BaseMaxCooldown - this.Level
-		this.SeedsAmount = this.BaseSeedsAmount * this.Level
+		this.UpgradePrice = this.BaseUpgradePrice * (1.12 ** (this.Level))
+		this.SeedsAmount = Math.floor((this.BaseSeedsAmount + this.Level + (1.01 ** (this.Level))) * this.SeedAmountModifier)
+		this.maxCooldown = this.BaseMaxCooldown * (0.98 ** (this.Level))
+	}
+
+	Reset()
+	{
+		this.Level = 1
+		this.BranchUpgradeId = 1
+		this.BaseUpgradePrice = 1
+		this.BaseSeedsAmount = 1
+		this.BaseMaxCooldown = 100
+		this.SeedAmountModifier = 1
+		this.BirdHp = 1
+		this.SpeedModifier = 1
+
+		this.Birds = []
+		this.UpdateData()
 	}
 
 	ActivateBirdFood()

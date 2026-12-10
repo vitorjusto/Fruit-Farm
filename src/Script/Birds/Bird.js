@@ -8,7 +8,7 @@ export default class Bird
 	X;
 	Y;
 
-	constructor(context, canvas, x, y, xSpeed, ySpeed)
+	constructor(context, canvas, x, y, xSpeed, ySpeed, image, hp, branchUpgradeId, seedAmount, isImprisioned)
 	{
 		this.context = context;
 		this.canvas = canvas;
@@ -22,8 +22,11 @@ export default class Bird
 
 		this.queueDespawn = false
 
+		this.AnimationCooldown = 0.2;
+		this.sx = 0
+
     	this.image = new Image();
-   		this.image.src = `/assets/Birds/Bird.png`;
+   		this.image.src = image;
     	this.image.onload = () => {
     	  this.ImageLoaded = true
     	};
@@ -31,8 +34,11 @@ export default class Bird
     	  console.log(e)
     	};
 
-		this.AnimationCooldown = 0.2;
-		this.sy = 0
+		this.Hp = hp
+		this.BranchUpgradeId = branchUpgradeId
+		this.SeedAmount = seedAmount;
+
+		this.IsImprisioned = isImprisioned
 	}
 
 	Update(deltaTime)
@@ -47,7 +53,7 @@ export default class Bird
 
 		if(this.AnimationCooldown <= 0)
 		{
-			this.sy = this.sy == 0? 32: 0;
+			this.sx = this.sx == 0? 32: 0;
 			this.AnimationCooldown+= 0.2
 		}
 
@@ -55,6 +61,7 @@ export default class Bird
 		this.Y += this.ySpeed * deltaTime
 
 		this.DrawImage()
+
 		if(this.X < -200 || this.X > this.canvas.width + 200)
 			this.queueDespawn = true;
 	}
@@ -66,7 +73,8 @@ export default class Bird
 		this.context.translate(this.xSpeed > 0? 0: this.canvas.width, 0);
 		this.context.scale(this.xSpeed > 0? 1: -1, 1);
 
-    	this.context.drawImage(this.image, 0, this.sy, 32, 32, this.xSpeed > 0?this.X: this.canvas.width - this.X, this.Y, 64, 64);
+		var sy = (this.BranchUpgradeId - 1) * 32
+    	this.context.drawImage(this.image, this.sx, sy, 32, 32, this.xSpeed > 0?this.X: this.canvas.width - this.X, this.Y, 64, 64);
 		this.context.restore();
 
 	}
@@ -75,7 +83,7 @@ export default class Bird
 	{
 		if(this.queueDespawn)
 			return;
-
+		
 		console.log(`click: (${x}, ${y}), bird: (${this.X}, ${this.Y})`)
 
 		if(this.X - this.Size > x)
@@ -90,29 +98,80 @@ export default class Bird
 		if(this.Y + (this.Size * 2) < y)
 			return;
 
+		this.Hp -= 1
+
+		if(this.Hp > 0)
+			return;
+
 		this.queueDespawn = true
 		
+		if(this.IsImprisioned)
+		{
+			this.SpawnSmallBirds()
+			return;
+		}
+
+		if(gameManager.BirdManager.BranchUpgradeData.IsPowered)
+		{
+			var total = gameManager.fruitManager.GetTotalHarvestedFruits()
+			gameManager.AddMoney(total * 4)
+		}
+
 		gameManager.StatisticsManager.GlobalStats.TotalBirdsTakenDown += 1
 		gameManager.MissionManager.MissionAction(new MissionAction(EMissionType.BirdsTakendown, 0, 1))
 		
-		this.GiveReward()
+		
+		for (let index = 0; index < this.SeedAmount; index++) 
+		{
+			this.GiveReward()
+		}
 	}
 
 	GiveReward()
 	{
-		var rng = Math.random() * 100;
+		let sum = 0
+		gameManager.BirdManager.BranchUpgradeData.RewardTable.forEach(n => (sum += n.Chance));
 
-		if(rng < 20)
-			gameManager.seedManager.AddGreenSeed(2)
-		else if(rng < 40)
-			gameManager.seedManager.AddOrangeSeed(2)
-		else if(rng < 60)
-			gameManager.seedManager.AddBlueSeed(2)
-		else if(rng < 80)
-			gameManager.seedManager.AddPinkSeed(2)
-		else if(rng < 93)
-			gameManager.seedManager.AddGoldSeed(2)
-		else 
-			gameManager.seedManager.AddRareSeed(2)
+		var rng = Math.random() * sum;
+		var currentNumber = 0;
+
+		for (const item of gameManager.BirdManager.BranchUpgradeData.RewardTable) 
+		{
+			currentNumber += item.Chance
+
+			if(currentNumber > rng)
+			{
+				item.OnReward()
+				break;
+			}
+		}
+	}
+
+	SpawnSmallBirds()
+	{
+		for (let index = 0; index < 3; index++) 
+		{
+			this.SpawnBird()
+		}
+	}
+
+	SpawnBird()
+	{
+		var xspeed = (150 + (Math.random() * 300)) * (Math.random() > 0.5? 1: -1)
+
+		var yspeed = ((40 * Math.random()) - 20 )
+		console.log("teste")
+		gameManager.BirdManager.Birds.push(new Bird(this.context,
+													this.canvas,
+													this.X, 
+													this.Y, 
+													xspeed, 
+													yspeed, 
+													`/assets/Birds/SmallBird.png`,
+													1,
+													1,
+													this.SeedAmount,
+													false
+													))
 	}
 }

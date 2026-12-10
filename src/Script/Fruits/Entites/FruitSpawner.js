@@ -60,6 +60,7 @@ export default class FruitSpawner
 
 		this.FertilizerCooldown = 0;
 		this.HoneyCooldown = 0;
+		this.FruitsHarvestedBuffer = []
 	}
 
 	GetSpawnTimer()
@@ -88,6 +89,8 @@ export default class FruitSpawner
 	{
 		if(this.Level == 0)
 			return;
+
+		this.FruitsHarvestedBuffer = []
 
 		this.SpawnCooldown -= deltaTime * (this.FertilizerCooldown > 0? 3: 1);
 
@@ -134,6 +137,7 @@ export default class FruitSpawner
 		gameManager.StatisticsManager.GlobalStats.FruitSold(total, this.FruitsSpawned.length)
 		gameManager.StatisticsManager.FruitsStats.AddFruitCollected(this.FruitName, this.BranchUpgradeId, total, this.FruitsSpawned.length)
 
+		this.FruitsHarvestedBuffer = this.FruitsSpawned
 		this.FruitsSpawned = []
 
 		return total
