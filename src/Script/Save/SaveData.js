@@ -1,3 +1,4 @@
+import BirdData from "../Birds/BirdData.Js"
 
 export class SaveData
 {
@@ -5,7 +6,7 @@ export class SaveData
 	{
 		this.DogData = new DogSaveData
 		this.BeeData = new BeeSaveData
-		this.BirdData = new BirdSaveData
+		this.BirdData = new BirdData()
 		this.ItemsData = new ItemsSaveData
 		this.SeedData = new SeedsSaveData
 		this.SaveDate = new Date()
@@ -32,18 +33,6 @@ export class BeeSaveData
 	}
 
 	CoffeExpireDate
-	Level;
-	BranchUpgrade;
-	BranchUpgradeId;
-}
-
-export class BirdSaveData
-{
-	constructor()
-	{
-	}
-
-	BirdFoodTimer;
 	Level;
 	BranchUpgrade;
 	BranchUpgradeId;

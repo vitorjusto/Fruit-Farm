@@ -1,26 +1,26 @@
 import BranchUpgradeCollection from '../Entities/BranchUpgradeCollection'
 import BranchUpgrade from '../Entities/BranchUpgrade'
-import { ERewardTableID } from '../../Birds/BirdBranchUpgrade.Js';
+import { ERewardTableID } from '../../Birds/Enums/BirdEnums';
 
 export function ChangeBirdBranchUpgrade(birdManager, id)
 {
-	birdManager.BranchUpgradeId = id
-	birdManager.BranchUpgrade = null;
+	birdManager.BirdData.BranchUpgradeId = id
+	birdManager.BirdData.BranchUpgrade = null;
 
 	if(id == 2)//More Fat
 	{
-		birdManager.BirdHp = 6
-		birdManager.SeedAmountModifier *= 4
-		birdManager.SpeedModifier *= 0.5
+		birdManager.BirdData.BirdHp = 6
+		birdManager.BirdData.SeedAmountModifier *= 4
+		birdManager.BirdData.SpeedModifier *= 0.5
 	}else if(id == 3)//More Fast
 	{
-		birdManager.SpeedModifier *= 3
-		birdManager.BaseMaxCooldown /= 2
-		birdManager.SeedAmountModifier *= 2
+		birdManager.BirdData.SpeedModifier *= 3
+		birdManager.BirdData.BaseMaxCooldown /= 2
+		birdManager.BirdData.SeedAmountModifier *= 2
 	}else if(id == 4)//More Rich
 	{
-		birdManager.BaseMaxCooldown *= 3
-		birdManager.SeedAmountModifier *= 3
+		birdManager.BirdData.BaseMaxCooldown *= 3
+		birdManager.BirdData.SeedAmountModifier *= 3
 	}
 
 	// * Gen 2
@@ -28,17 +28,17 @@ export function ChangeBirdBranchUpgrade(birdManager, id)
 
 	if(id == 5)//More Hungry
 	{
-		birdManager.SeedAmountModifier *= 2
-		birdManager.BaseMaxCooldown *= 2
+		birdManager.BirdData.SeedAmountModifier *= 2
+		birdManager.BirdData.BaseMaxCooldown *= 2
 	}else if(id == 6)//More Faterer
 	{
-		birdManager.BirdHp = 10
-		birdManager.SeedAmountModifier *= 3
-		birdManager.SpeedModifier *= 0.5
+		birdManager.BirdData.BirdHp = 10
+		birdManager.BirdData.SeedAmountModifier *= 3
+		birdManager.BirdData.SpeedModifier *= 0.5
 	}else if(id == 7)//More Imprisoned
 	{
-		birdManager.BirdHp = 3
-		birdManager.BranchUpgradeData.IsImprisoned = true
+		birdManager.BirdData.BirdHp = 3
+		birdManager.BirdData.IsImprisoned = true
 	}
 
 	// * Gen 2
@@ -46,11 +46,11 @@ export function ChangeBirdBranchUpgrade(birdManager, id)
 
 	if(id == 8)//More Seed
 	{
-		birdManager.BranchUpgradeData.SeedMultiplier *= 2
+		birdManager.BirdData.SeedMultiplier *= 2
 	}else if(id == 9)//More Money
 	{
-		birdManager.BranchUpgradeData.MoneyMultiplier *= 2
-		for (const item of birdManager.BranchUpgradeData.RewardTable) 
+		birdManager.BirdData.MoneyMultiplier *= 2
+		for (const item of birdManager.BirdData.RewardTable) 
 		{
 			if(item == ERewardTableID.Money)
 			{
@@ -60,14 +60,14 @@ export function ChangeBirdBranchUpgrade(birdManager, id)
 		}
 	}else if(id == 10)//More Power
 	{
-		birdManager.BranchUpgradeData.IsPowered = true
+		birdManager.BirdData.IsPowered = true
 	}
 
 	// * Gen 2
 	// * Id: 4
 	if(id == 11)//More Gold
 	{
-		for (const item of birdManager.BranchUpgradeData.RewardTable) 
+		for (const item of birdManager.BirdData.RewardTable) 
 		{
 			if(item == ERewardTableID.GoldSeed)
 			{
@@ -77,7 +77,7 @@ export function ChangeBirdBranchUpgrade(birdManager, id)
 		}
 	}else if(id == 12)//More Variety
 	{
-		for (const item of birdManager.BranchUpgradeData.RewardTable) 
+		for (const item of birdManager.BirdData.RewardTable) 
 		{
 			if(item != ERewardTableID.Money)
 				item.Chance = 30
@@ -85,7 +85,7 @@ export function ChangeBirdBranchUpgrade(birdManager, id)
 	}else if(id == 13)//More Power
 	{
 		birdManager.SeedAmountModifier *= 3
-		for (const item of birdManager.BranchUpgradeData.RewardTable) 
+		for (const item of birdManager.BirdData.RewardTable) 
 		{
 			if(item == ERewardTableID.GreenSeed || item == ERewardTableID.OrangeSeed || item == ERewardTableID.BlueSeed || item == ERewardTableID.PinkSeed )
 				item.Chance *= 4
@@ -95,6 +95,14 @@ export function ChangeBirdBranchUpgrade(birdManager, id)
 	}
 
 	birdManager.UpdateData()
+	ValidateLevelBranch(birdManager)
+}
+
+function ValidateLevelBranch(birdManager)
+{
+	
+	if(birdManager.BirdData.BranchUpgradeId < 4 && birdManager.BirdData.Level >= 50)
+		birdManager.BirdData.BranchUpgrade = GetBranchUpgradeCollection(birdManager.BirdData.BranchUpgradeId)
 }
 
 export function GetBranchUpgradeCollection(id)

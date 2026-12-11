@@ -271,7 +271,7 @@ export default function UtilityStoreBaseContainer()
 	function onBirdSelected()
 	{
 		setSelectedName("Bird")
-		setSelectedLevel(gameManager.BirdManager.Level)
+		setSelectedLevel(gameManager.BirdManager.BirdData.Level)
 		setSelectedDescription("Gives seed when you kill them.")
 		
 		setSelectedUpgradeText1("Seeds amount")
@@ -285,7 +285,7 @@ export default function UtilityStoreBaseContainer()
 		setSelectedUpgradePrice(ConvertMoneyNumber(gameManager.BirdManager.UpgradePrice))
 		setSelectUpgradeAction(() => onBirdUpgrade)
 
-		setSelectedBranchUpgrade(gameManager.BirdManager.BranchUpgrade)
+		setSelectedBranchUpgrade(gameManager.BirdManager.BirdData.BranchUpgrade)
 		setSelectedBranchUpgradeAction(() => (id) =>{ ChangeBirdBranchUpgrade(gameManager.BirdManager, id); onBirdSelected()})
 
 		setSelectedOnItemUsed(() => () =>  {
