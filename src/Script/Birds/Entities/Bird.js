@@ -2,7 +2,7 @@ import { gameManager } from "../../../App";
 import MissionAction from "../../Missions/Entities/MissionAction";
 
 import { EMissionType } from "../../Missions/Enums/EMissionType";
-import { ERewardTableID } from "../Enums/BirdEnums";
+import { GiveBirdReward } from "../Functions/BirdFunctions";
 
 import { SpawnSmallBirds } from "../Factories/BirdFactory";
 export default class Bird
@@ -42,6 +42,7 @@ export default class Bird
 		this.SeedAmount = seedAmount;
 		this.IsImprisoned = isImprisoned
 
+		this.DamageAnimationFrame = 0;
 	}
 
 	Update(deltaTime)
@@ -60,6 +61,12 @@ export default class Bird
 			this.AnimationCooldown+= 0.2
 		}
 
+		if(this.DamageAnimationFrame > 0)
+			this.DamageAnimationFrame -= deltaTime *300
+
+		if(this.DamageAnimationFrame < 0)
+			this.DamageAnimationFrame = 0
+
 		this.X += this.xSpeed * deltaTime
 		this.Y += this.ySpeed * deltaTime
 
@@ -77,7 +84,13 @@ export default class Bird
 		this.context.scale(this.xSpeed > 0? 1: -1, 1);
 
 		var sy = (this.BranchUpgradeId - 1) * 32
+
+		this.context.drawImage(this.image, this.sx, sy, 32, 32, this.xSpeed > 0?this.X: this.canvas.width - this.X, this.Y, 64, 64);
+
+		this.context.filter = `brightness(0) invert(1) opacity(${this.DamageAnimationFrame}%)`;
     	this.context.drawImage(this.image, this.sx, sy, 32, 32, this.xSpeed > 0?this.X: this.canvas.width - this.X, this.Y, 64, 64);
+
+		this.context.filter = 'none';
 		this.context.restore();
 
 	}
@@ -87,7 +100,6 @@ export default class Bird
 		if(this.queueDespawn)
 			return;
 		
-
 		if(this.X - this.Size > x)
 			return;
 
@@ -103,7 +115,10 @@ export default class Bird
 		this.Hp -= 1
 
 		if(this.Hp > 0)
+		{
+			this.DamageAnimationFrame = 100
 			return;
+		}
 
 		this.queueDespawn = true
 		
@@ -124,65 +139,8 @@ export default class Bird
 		
 		for (let index = 0; index < this.SeedAmount; index++) 
 		{
-			this.GiveReward()
+			GiveBirdReward()
 		}
 	}
 
-	GiveReward()
-	{
-		let sum = 0
-		gameManager.BirdManager.BirdData.RewardTable.forEach(n => (sum += n.Chance));
-
-		var rng = Math.random() * sum;
-		var currentNumber = 0;
-
-		for (const item of gameManager.BirdManager.BirdData.RewardTable) 
-		{
-			currentNumber += item.Chance
-				
-			if(currentNumber > rng)
-			{
-				this.ApplyReward(item.id)
-				break;
-			}
-		}
-	}
-
-	ApplyReward(rewardId)
-	{
-		switch (rewardId) 
-		{
-			case ERewardTableID.GreenSeed:
-				gameManager.seedManager.AddGreenSeed(gameManager.BirdManager.BirdData.SeedMultiplier);
-				break;
-
-			case ERewardTableID.OrangeSeed:
-				gameManager.seedManager.AddOrangeSeed(gameManager.BirdManager.BirdData.SeedMultiplier);
-				break;
-
-			case ERewardTableID.BlueSeed:
-				gameManager.seedManager.AddBlueSeed(gameManager.BirdManager.BirdData.SeedMultiplier);
-				break;
-
-			case ERewardTableID.PinkSeed:
-				gameManager.seedManager.AddPinkSeed(gameManager.BirdManager.BirdData.SeedMultiplier);
-				break;
-
-			case ERewardTableID.GoldSeed:
-				gameManager.seedManager.AddGoldSeed(gameManager.BirdManager.BirdData.SeedMultiplier);
-				break;
-
-			case ERewardTableID.RareSeed:
-				gameManager.seedManager.AddRareSeed(gameManager.BirdManager.BirdData.SeedMultiplier);
-				break;
-
-			case ERewardTableID.Money:
-				gameManager.AddMoney(1000 * gameManager.BirdManager.BirdData.MoneyMultiplier * gameManager.BirdManager.BirdData.Level);
-				break;
-
-			default:
-				console.warn(`Recompensa desconhecida: ${rewardId}`);
-				break;
-		}	
-	}
 }
