@@ -1,10 +1,11 @@
 import BirdData from "../Birds/Entities/BirdData.Js"
+import DogData from "../Dog/Entity/DogData"
 
 export class SaveData
 {
 	constructor()
 	{
-		this.DogData = new DogSaveData
+		this.DogData = new DogData()
 		this.BeeData = new BeeSaveData
 		this.BirdData = new BirdData()
 		this.ItemsData = new ItemsSaveData
@@ -16,17 +17,6 @@ export class SaveData
 	}
 
 	DogData
-}
-
-export class DogSaveData
-{
-	constructor()
-	{
-	}
-
-	DogToyExpireDate;
-	Level;
-	BranchUpgrade;
 }
 
 export class BeeSaveData

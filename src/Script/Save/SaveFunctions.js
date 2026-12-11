@@ -45,10 +45,7 @@ function GetSaveData()
 	saveData.SaveInterval = gameManager.SaveInterval
 
 	//DogManager
-	//TODO: Add branchUpgradeId
-	saveData.DogData.Level = gameManager.DogManager.Level
-	saveData.DogData.BranchUpgrade = gameManager.DogManager.BranchUpgrade
-	saveData.DogData.DogToyExpireDate = gameManager.DogManager.DogToyExpireDate
+	saveData.DogData = gameManager.DogManager.DogData
 
 	saveData.BeeData.Level = gameManager.BeeManager.Level
 	saveData.BeeData.BranchUpgrade = gameManager.BeeManager.BranchUpgrade
@@ -81,10 +78,7 @@ function LoadData(saveData)
 	gameManager.SaveInterval = saveData.SaveInterval
 
 	//Dog Manager
-	//TODO: Add branchUpgradeId
-	gameManager.DogManager.Level = saveData.DogData.Level
-	gameManager.DogManager.BranchUpgrade = saveData.DogData.BranchUpgrade
-	gameManager.DogManager.DogToyExpireDate = saveData.DogData.DogToyExpireDate
+	gameManager.DogManager.DogData = saveData.DogData
 	gameManager.DogManager.UpdateData()
 	
 	//Bee Manager

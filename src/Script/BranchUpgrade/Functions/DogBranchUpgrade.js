@@ -27,8 +27,8 @@ export function GetBranchUpgradeCollection(id)
 {
 	if(id == 1)
 		return new BranchUpgradeCollection(
-								new BranchUpgrade(2, "More Dog", "Aumenta o espaço das frutas, porem os nerfs de fruta por aparição de climas são aumentados"),
-								new BranchUpgrade(3, "More Dog", "Aumenta o preço de upgrades por frutas e o preço de venda de todas as frutas aumenta"),
-								new BranchUpgrade(4, "Yeah", "Aumenta os espaços disponiveis das flores, aumenta levemente o tempo de aparição por frutas"),
+								new BranchUpgrade(2, "More Money", "Triples the amount of money but doubles the cooldown per click"),
+								new BranchUpgrade(3, "More Friendly", "The amount of money given increases, but the maximum click per cooldown decreases."),
+								new BranchUpgrade(4, "More Helpful", "It increases the amount of money given and the maximum amount per click, but the price for an upgrade also goes up."),
 							)
 }

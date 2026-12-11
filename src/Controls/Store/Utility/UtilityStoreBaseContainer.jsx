@@ -121,7 +121,7 @@ export default function UtilityStoreBaseContainer()
 	function onDogSelected()
 	{
 		setSelectedName("Dog")
-		setSelectedLevel(gameManager.DogManager.Level)
+		setSelectedLevel(gameManager.DogManager.DogData.Level)
 		setSelectedDescription("Is so friendly that gives you money when you pet (click).")
 		
 		setSelectedUpgradeText1("Money per click")
@@ -135,11 +135,11 @@ export default function UtilityStoreBaseContainer()
 		setSelectedUpgradePrice(ConvertMoneyNumber(gameManager.DogManager.UpgradePrice))
 		setSelectUpgradeAction(() => onDogUpgrade)
 
-		setSelectedBranchUpgrade(gameManager.DogManager.BranchUpgrade)
-		setSelectedBranchUpgradeAction(() => (id) => ChangeDogBranchUpgrade(gameManager.DogManager, id))
+		setSelectedBranchUpgrade(gameManager.DogManager.DogData.BranchUpgrade)
+		setSelectedBranchUpgradeAction(() => (id) => { ChangeDogBranchUpgrade(gameManager.DogManager, id); onDogSelected()} )
 
 		setSelectedOnItemUsed(() => () =>  {
-			if(gameManager.DogManager.IsDogToyActivated())
+			if(gameManager.DogManager.DogToy.IsDogToyActivated())
 			{
 				Swal.fire({
 					title: "You aready using this item.",
@@ -167,7 +167,7 @@ export default function UtilityStoreBaseContainer()
 					if (result.isConfirmed) 
 					{
 						gameManager.ItemManager.DogToyCount -= 1
-						gameManager.DogManager.ActivateDogToy()
+						gameManager.DogManager.DogToy.ActivateDogToy()
 					}
 					});
 			
