@@ -1,7 +1,8 @@
-import Bird from "../Birds/Bird"
+import Bird from "../Birds/Entities/Bird";
 import { GetBranchUpgradeCollection } from '../../Script/BranchUpgrade/Functions/BirdBranchUpgrade'
 import { gameManager } from "../../App";
-import BirdData from "../Birds/BirdData.Js";
+import BirdData from "../Birds/Entities/BirdData.Js";
+import BirdFood from "../Birds/Entities/BirdFood";
 
 export default class BirdManager
 {
@@ -10,28 +11,19 @@ export default class BirdManager
 		this.context = context;
 		this.canvas = canvas;
 
-		this.maxCooldown = 100;
-		this.cooldown = this.maxCooldown;
 		this.Birds = [];
-		this.UpgradePrice = 10
-		this.SeedsAmount = 2;
-
-    	this.image = new Image();
-   		this.image.src = `/assets/Item/BirdFood.png`;
-    	this.image.onload = () => {
-    	  this.ImageLoaded = true
-    	};
-    	this.image.onerror = (e) => {
-    	  console.log(e)
-    	};
-
-		this.LoadImage()
-		this.BirdData = new BirdData()
-	}
-
-	LoadImage()
-	{
 		this.Images = [`/assets/Birds/BlueBird.png`, `/assets/Birds/RedBird.png`]
+
+		this.maxCooldown = 100;
+		this.cooldown = 0;
+		this.UpgradePrice = 10
+		this.RewardAmount = 2;
+
+		this.BirdFood = new BirdFood(context, this);
+
+		this.BirdData = new BirdData()
+
+		this.UpdateData()
 	}
 
 	Update(deltaTime)
@@ -41,23 +33,15 @@ export default class BirdManager
 		});
 
 		this.Birds = this.Birds.filter(n => !n.queueDespawn);
-		this.cooldown -= deltaTime * (this.IsBirdFoodActiveted()?10:1)
+		this.cooldown += deltaTime * (this.BirdFood.IsBirdFoodActiveted()?10:1)
 
-		if(this.IsBirdFoodActiveted())
-		{
-    		this.context.drawImage(this.image, 1100, 480, 64, 64);
-		}
+		this.BirdFood.Update(deltaTime)
 
-		if(this.cooldown <= 0)
+		if(this.cooldown >= this.maxCooldown)
 		{
-			this.cooldown = this.maxCooldown;
+			this.cooldown = 0;
 			this.SpawnBird()
 		}
-	}
-
-	IsBirdFoodActiveted()
-	{
-		return new Date(this.BirdData.BirdFoodTimer) > new Date();
 	}
 
 	SpawnBird()
@@ -77,7 +61,7 @@ export default class BirdManager
 								 this.Images[Math.floor(Math.random() * this.Images.length)],
 								 this.BirdData.BirdHp,
 								 this.BirdData.BranchUpgradeId,
-								 this.SeedsAmount,
+								 this.RewardAmount,
 								 this.BirdData.IsImprisoned
 								))
 	}
@@ -118,7 +102,7 @@ export default class BirdManager
 	UpdateData()
 	{
 		this.UpgradePrice = this.BirdData.BaseUpgradePrice * (1.12 ** (this.BirdData.Level))
-		this.SeedsAmount = Math.floor((this.BirdData.BaseSeedsAmount + this.BirdData.Level + (1.01 ** (this.BirdData.Level))) * this.BirdData.SeedAmountModifier)
+		this.RewardAmount = Math.floor((this.BirdData.BaseRewardAmount + this.BirdData.Level + (1.01 ** (this.BirdData.Level))) * this.BirdData.RewardAmountModifier)
 		this.maxCooldown = this.BirdData.BaseMaxCooldown * (0.98 ** (this.BirdData.Level))
 	}
 
@@ -127,12 +111,5 @@ export default class BirdManager
 		this.BirdData = new BirdData()
 		this.Birds = []
 		this.UpdateData()
-	}
-
-	ActivateBirdFood()
-	{
-		const currentDate = new Date();
-		currentDate.setHours(currentDate.getHours() + 2);
-		this.BirdData.BirdFoodTimer = currentDate;
 	}
 }

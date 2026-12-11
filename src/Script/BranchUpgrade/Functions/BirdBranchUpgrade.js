@@ -10,17 +10,17 @@ export function ChangeBirdBranchUpgrade(birdManager, id)
 	if(id == 2)//More Fat
 	{
 		birdManager.BirdData.BirdHp = 6
-		birdManager.BirdData.SeedAmountModifier *= 4
+		birdManager.BirdData.RewardAmountModifier *= 4
 		birdManager.BirdData.SpeedModifier *= 0.5
 	}else if(id == 3)//More Fast
 	{
 		birdManager.BirdData.SpeedModifier *= 3
 		birdManager.BirdData.BaseMaxCooldown /= 2
-		birdManager.BirdData.SeedAmountModifier *= 2
+		birdManager.BirdData.RewardAmountModifier *= 2
 	}else if(id == 4)//More Rich
 	{
 		birdManager.BirdData.BaseMaxCooldown *= 3
-		birdManager.BirdData.SeedAmountModifier *= 3
+		birdManager.BirdData.RewardAmountModifier *= 3
 	}
 
 	// * Gen 2
@@ -28,12 +28,12 @@ export function ChangeBirdBranchUpgrade(birdManager, id)
 
 	if(id == 5)//More Hungry
 	{
-		birdManager.BirdData.SeedAmountModifier *= 2
+		birdManager.BirdData.RewardAmountModifier *= 2
 		birdManager.BirdData.BaseMaxCooldown *= 2
 	}else if(id == 6)//More Faterer
 	{
 		birdManager.BirdData.BirdHp = 10
-		birdManager.BirdData.SeedAmountModifier *= 3
+		birdManager.BirdData.RewardAmountModifier *= 3
 		birdManager.BirdData.SpeedModifier *= 0.5
 	}else if(id == 7)//More Imprisoned
 	{
@@ -84,7 +84,7 @@ export function ChangeBirdBranchUpgrade(birdManager, id)
 		}
 	}else if(id == 13)//More Power
 	{
-		birdManager.SeedAmountModifier *= 3
+		birdManager.RewardAmountModifier *= 3
 		for (const item of birdManager.BirdData.RewardTable) 
 		{
 			if(item == ERewardTableID.GreenSeed || item == ERewardTableID.OrangeSeed || item == ERewardTableID.BlueSeed || item == ERewardTableID.PinkSeed )

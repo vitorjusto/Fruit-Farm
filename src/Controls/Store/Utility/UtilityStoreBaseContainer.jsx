@@ -274,9 +274,9 @@ export default function UtilityStoreBaseContainer()
 		setSelectedLevel(gameManager.BirdManager.BirdData.Level)
 		setSelectedDescription("Gives seed when you kill them.")
 		
-		setSelectedUpgradeText1("Seeds amount")
-		setSelectedUpgradeValue1(ConvertMoneyNumber(gameManager.BirdManager.SeedsAmount))
-		setSelectedUpgradeNextValue1(ConvertMoneyNumber(gameManager.BirdManager.SeedsAmount + 1))
+		setSelectedUpgradeText1("Reward amount")
+		setSelectedUpgradeValue1(ConvertMoneyNumber(gameManager.BirdManager.RewardAmount))
+		setSelectedUpgradeNextValue1(ConvertMoneyNumber(gameManager.BirdManager.RewardAmount + 1))
 
 		setSelectedUpgradeText2("Cooldown")
 		setSelectedUpgradeValue2(ConvertMoneyNumber(gameManager.BirdManager.maxCooldown) + "s")
@@ -289,7 +289,7 @@ export default function UtilityStoreBaseContainer()
 		setSelectedBranchUpgradeAction(() => (id) =>{ ChangeBirdBranchUpgrade(gameManager.BirdManager, id); onBirdSelected()})
 
 		setSelectedOnItemUsed(() => () =>  {
-			if(gameManager.BirdManager.IsBirdFoodActiveted())
+			if(gameManager.BirdManager.BirdFood.IsBirdFoodActiveted())
 			{
 				Swal.fire({
 					title: "You aready using this item.",
@@ -317,7 +317,7 @@ export default function UtilityStoreBaseContainer()
 					if (result.isConfirmed) 
 					{
 						gameManager.ItemManager.BirdFoodCount -= 1
-						gameManager.BirdManager.ActivateBirdFood()
+						gameManager.BirdManager.BirdFood.ActivateBirdFood()
 					}
 					});
 			

@@ -1,4 +1,4 @@
-import BirdData from "../Birds/BirdData.Js"
+import BirdData from "../Birds/Entities/BirdData.Js"
 
 export class SaveData
 {

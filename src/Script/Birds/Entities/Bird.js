@@ -1,7 +1,8 @@
-import { gameManager } from "../../App";
-import { EMissionType } from "../Missions/Enums/EMissionType";
-import MissionAction from "../Missions/Entities/MissionAction";
-import { ERewardTableID } from "./Enums/BirdEnums";
+import { gameManager } from "../../../App";
+import MissionAction from "../../Missions/Entities/MissionAction";
+
+import { EMissionType } from "../../Missions/Enums/EMissionType";
+import { ERewardTableID } from "../Enums/BirdEnums";
 export default class Bird
 {
 	context;
@@ -118,7 +119,6 @@ export default class Bird
 
 		gameManager.StatisticsManager.GlobalStats.TotalBirdsTakenDown += 1
 		gameManager.MissionManager.MissionAction(new MissionAction(EMissionType.BirdsTakendown, 0, 1))
-		
 		
 		for (let index = 0; index < this.SeedAmount; index++) 
 		{

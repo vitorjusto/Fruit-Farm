@@ -1,27 +1,27 @@
-import { gameManager } from "../../App";
-import { ERewardTableID } from "./Enums/BirdEnums";
+import { gameManager } from "../../../App";
+import { ERewardTableID } from "../Enums/BirdEnums";
 
 export default class BirdData
 {
-	IsImprisoned = false
-	IsPowered = false;
-	
 	RewardTable;
 	SeedMultiplier = 1;
 	MoneyMultiplier = 1;
-
-	Level = 1;
+	
 	BaseUpgradePrice = 1;
-	BaseSeedsAmount = 2;
+	BaseRewardAmount = 2;
 	BaseMaxCooldown = 100;
-	SeedAmountModifier = 1;
+	RewardAmountModifier = 1;
 	BirdHp = 1;
 	SpeedModifier = 1;
-
+	
+	Level = 1;
 	BranchUpgradeId = 1;
 	BranchUpgrade;
-
+	
 	BirdFoodTimer = new Date(0);
+
+	IsImprisoned = false
+	IsPowered = false;
 	
 	constructor()
 	{
