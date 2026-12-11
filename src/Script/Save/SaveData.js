@@ -10,6 +10,9 @@ export class SaveData
 		this.ItemsData = new ItemsSaveData
 		this.SeedData = new SeedsSaveData
 		this.SaveDate = new Date()
+
+		this.AutoSave = true
+		this.SaveInterval = 1000
 	}
 
 	DogData

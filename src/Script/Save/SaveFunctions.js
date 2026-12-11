@@ -27,11 +27,23 @@ export function LoadGame()
 	}
 }
 
+export function GetGameData()
+{
+	return localStorage.getItem('saveData');
+}
+
+export function ClearGameData()
+{
+	localStorage.removeItem('saveData');
+}
 
 function GetSaveData()
 {
 	var saveData = new SaveData()
 	
+	saveData.AutoSave = gameManager.AutoSave
+	saveData.SaveInterval = gameManager.SaveInterval
+
 	//DogManager
 	//TODO: Add branchUpgradeId
 	saveData.DogData.Level = gameManager.DogManager.Level
@@ -65,6 +77,8 @@ function GetSaveData()
 
 function LoadData(saveData)
 {
+	gameManager.AutoSave = saveData.AutoSave
+	gameManager.SaveInterval = saveData.SaveInterval
 
 	//Dog Manager
 	//TODO: Add branchUpgradeId

@@ -24,6 +24,9 @@ export default class GameManager
 	money;
 	setMoney;
 
+	AutoSave = true;
+	SaveInterval = 1000;
+
 	constructor(canvas, money, setMoney)
 	{
 		this.canvas = canvas
@@ -56,8 +59,11 @@ export default class GameManager
 		if(this.GameLoaded)
 			return;
 		LoadGame()
+
 		setInterval(() => {
-			SaveGame()}, 1000)//300000
+			if(this.AutoSave)
+				SaveGame()
+		}, this.SaveInterval)//300000
 
 		this.running = true;
 		this.loop(0);

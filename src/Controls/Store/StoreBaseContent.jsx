@@ -6,6 +6,7 @@ import PrestigeBaseContent from './Prestiges/PrestigeBaseContent'
 import './Styles/StoreBaseContent.css'
 import FlowersStoreBaseContainer from './Flowers/FlowersStoreBaseContainer'
 import ShopContainerBase from './Shop/ShopContainer'
+import DebugMenu from './Debug/DebugMenu'
 
 export default function StoreBaseContent({visible}) {
 
@@ -21,6 +22,7 @@ export default function StoreBaseContent({visible}) {
 				<div className={'TabButton'} onClick={() => setStoreContainer(<StatisticsStoreBaseContainer/>)}>Statistics</div>
 				<div className={'TabButton'} onClick={() => setStoreContainer(<ShopContainerBase/>)}>Shop</div>
 				<div className={'TabButton'} onClick={() => setStoreContainer(<PrestigeBaseContent/>)}>Prestigie</div>
+				<div className={'TabButton'} style={{display: (import.meta.env.DEV? 'flex' :'none')}} onClick={() => setStoreContainer(<DebugMenu/>)}>Debug</div>
 			</div>
 			{storeContainer}
 		</div>
