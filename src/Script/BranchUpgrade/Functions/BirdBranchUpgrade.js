@@ -82,7 +82,7 @@ export function ChangeBirdBranchUpgrade(birdManager, id)
 			if(item != ERewardTableID.Money)
 				item.Chance = 30
 		}
-	}else if(id == 13)//More Power
+	}else if(id == 13)//More Season
 	{
 		birdManager.RewardAmountModifier *= 3
 		for (const item of birdManager.BirdData.RewardTable) 

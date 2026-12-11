@@ -2,10 +2,19 @@ import { gameManager } from "../../../App"
 import Bird from "../Entities/Bird";
 
 const BIRD_IMAGES = [`/assets/Birds/BlueBird.png`, 
-				`/assets/Birds/RedBird.png`
+					 `/assets/Birds/RedBird.png`, 
+					 `/assets/Birds/GreenBird.png`, 
+					 `/assets/Birds/PinkBird.png`, 
+					 `/assets/Birds/YellowBird.png`, 
+					 `/assets/Birds/OrangeBird.png`
 			]
 
-const SMALL_BIRD_IMAGES = [`/assets/Birds/SmallBird.png`
+const SMALL_BIRD_IMAGES = [`/assets/Birds/RedSmallBird.png`,
+						   `/assets/Birds/BlueSmallBird.png`,
+						   `/assets/Birds/GreenSmallBird.png`,
+						   `/assets/Birds/PinkSmallBird.png`,
+						   `/assets/Birds/YellowSmallBird.png`,
+						   `/assets/Birds/OrangeSmallBird.png`,
 			]
 
 export function SpawnBird(birdHp, branchUpgradeId, rewardAmount, isImprisoned)
