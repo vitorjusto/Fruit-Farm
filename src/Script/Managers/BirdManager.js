@@ -1,8 +1,8 @@
-import Bird from "../Birds/Entities/Bird";
 import { GetBranchUpgradeCollection } from '../../Script/BranchUpgrade/Functions/BirdBranchUpgrade'
 import { gameManager } from "../../App";
 import BirdData from "../Birds/Entities/BirdData.Js";
 import BirdFood from "../Birds/Entities/BirdFood";
+import { SpawnBird } from "../Birds/Factories/BirdFactory";
 
 export default class BirdManager
 {
@@ -12,7 +12,6 @@ export default class BirdManager
 		this.canvas = canvas;
 
 		this.Birds = [];
-		this.Images = [`/assets/Birds/BlueBird.png`, `/assets/Birds/RedBird.png`]
 
 		this.maxCooldown = 100;
 		this.cooldown = 0;
@@ -40,30 +39,8 @@ export default class BirdManager
 		if(this.cooldown >= this.maxCooldown)
 		{
 			this.cooldown = 0;
-			this.SpawnBird()
+			SpawnBird(this.BirdData.BirdHp, this.BirdData.BranchUpgradeId, this.RewardAmount, this.BirdData.IsImprisoned)
 		}
-	}
-
-	SpawnBird()
-	{
-		var xspeed = (150 + (Math.random() * 300)) * (Math.random() > 0.5? 1: -1) * this.BirdData.SpeedModifier
-		var x = xspeed < 0?this.canvas.width + 120:-120
-
-		var yspeed = ((40 * Math.random()) - 20 ) * this.BirdData.SpeedModifier
-		var y = 100 + (Math.random() * 200)
-
-		this.Birds.push(new Bird(this.context,
-								 this.canvas,
-								 x, 
-								 y, 
-								 xspeed, 
-								 yspeed, 
-								 this.Images[Math.floor(Math.random() * this.Images.length)],
-								 this.BirdData.BirdHp,
-								 this.BirdData.BranchUpgradeId,
-								 this.RewardAmount,
-								 this.BirdData.IsImprisoned
-								))
 	}
 
 	VerifyClick(event)

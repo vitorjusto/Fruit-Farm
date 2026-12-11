@@ -3,6 +3,8 @@ import MissionAction from "../../Missions/Entities/MissionAction";
 
 import { EMissionType } from "../../Missions/Enums/EMissionType";
 import { ERewardTableID } from "../Enums/BirdEnums";
+
+import { SpawnSmallBirds } from "../Factories/BirdFactory";
 export default class Bird
 {
 	context;
@@ -107,7 +109,7 @@ export default class Bird
 		
 		if(this.IsImprisoned)
 		{
-			this.SpawnSmallBirds()
+			SpawnSmallBirds(this.X, this.Y, this.SeedAmount)
 			return;
 		}
 
@@ -148,7 +150,8 @@ export default class Bird
 
 	ApplyReward(rewardId)
 	{
-		switch (rewardId) {
+		switch (rewardId) 
+		{
 			case ERewardTableID.GreenSeed:
 				gameManager.seedManager.AddGreenSeed(gameManager.BirdManager.BirdData.SeedMultiplier);
 				break;
@@ -180,34 +183,6 @@ export default class Bird
 			default:
 				console.warn(`Recompensa desconhecida: ${rewardId}`);
 				break;
-	}	
-	}
-
-	SpawnSmallBirds()
-	{
-		for (let index = 0; index < 3; index++) 
-		{
-			this.SpawnBird()
-		}
-	}
-
-	SpawnBird()
-	{
-		var xspeed = (150 + (Math.random() * 300)) * (Math.random() > 0.5? 1: -1)
-
-		var yspeed = ((40 * Math.random()) - 20 )
-		console.log("teste")
-		gameManager.BirdManager.Birds.push(new Bird(this.context,
-													this.canvas,
-													this.X, 
-													this.Y, 
-													xspeed, 
-													yspeed, 
-													`/assets/Birds/SmallBird.png`,
-													1,
-													1,
-													this.SeedAmount,
-													false
-													))
+		}	
 	}
 }
