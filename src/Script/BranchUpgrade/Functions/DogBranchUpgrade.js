@@ -35,7 +35,6 @@ export function ChangeDogBranchUpgrade(dogManager, id)
 		dogManager.DogData.MaxCooldownBase *= 3;
 	}else if(id == 7)//More Helpful
 	{
-		//TODO: Fazer
 		dogManager.DogData.IsHunter = true;
 	}
 
@@ -44,6 +43,9 @@ export function ChangeDogBranchUpgrade(dogManager, id)
 	if(id == 12)//More Helpful
 	{
 		gameManager.flowerManager.MaxFlowers += 2
+	}else if(id == 13)//More Helpful
+	{
+		gameManager.BeeManager.CooldownModifier *= 1.5
 	}
 
 	dogManager.UpdateData()
@@ -72,7 +74,7 @@ export function GetBranchUpgradeCollection(id)
 		return new BranchUpgradeCollection(
 								new BranchUpgrade(5, "More Chill", "Reduces the cooldown but slightly decreases the amount of money given."),
 								new BranchUpgrade(6, "More Property", "Quadruples the amount of money but triples the cooldown per click."),
-								new BranchUpgrade(7, "More Chaser", "While on cooldown, it can hunt birds, with a 10% chance of catching them."),
+								new BranchUpgrade(7, "More Hunter", "While on cooldown, it can hunt birds."),
 							)
 	if(id == 3)
 		return new BranchUpgradeCollection(
@@ -84,6 +86,6 @@ export function GetBranchUpgradeCollection(id)
 		return new BranchUpgradeCollection(
 								new BranchUpgrade(11, "More Entrepreneur", "Increases the price of the fruit based on the dog's level."),
 								new BranchUpgrade(12, "More Gardener", "Increase flower space by 2"),
-								new BranchUpgrade(13, "More Helpful", "Raise bees productivity by 50%"),
+								new BranchUpgrade(13, "More Beekeeper", "Raise bees productivity by 50%"),
 							)
 }

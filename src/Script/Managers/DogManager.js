@@ -5,6 +5,7 @@ import MissionAction from '../Missions/Entities/MissionAction'
 import DogData from '../Dog/Entity/DogData'
 import DogToy from '../Dog/Entity/DogToy'
 import { DogBranchUpgradeBehaviorClick } from '../Dog/Functions/DogBranchUpgradeBehavior'
+import DogHunterMode from '../Dog/Entity/DogHunterMode'
 export default class DogManager
 {
 	ClickValue = 10
@@ -56,7 +57,11 @@ export default class DogManager
 		{
 			this.Cooldown += deltaTime * (this.DogToy.IsDogToyActivated()?this.DogData.DogToyCoowdownModifier:1)
     		this.context.drawImage(this.image, 0, 32, 32, 32, this.X, this.Y, 64, 64);
+
 		}
+
+		if(this.DogData.IsHunter)
+			this.hunterMode.Update(deltaTime, this.Cooldown < this.MaxCooldown)
 
 	}
 
@@ -83,6 +88,11 @@ export default class DogManager
 		this.UpgradePrice = this.DogData.UpgradePriceBase * (1.15 ** (this.DogData.Level))
 		this.ClickValue = this.DogData.ClickValueBase * (1.10 ** (this.DogData.Level))
 		this.MaxClickAmount = Math.floor((this.DogData.MaxClickAmountBase + this.DogData.Level + (1.03 ** (this.DogData.Level))))
+
+		if(this.DogData.IsHunter)
+			this.hunterMode = new DogHunterMode(this.context, this.X, this.Y)
+		else
+			this.hunterMode = null
 	}
 
 	PetDog()
@@ -99,11 +109,11 @@ export default class DogManager
 		
 		this.ClickAmount -= 1
 		
-		if(this.ClickAmount == 0)
-		{
+		// if(this.ClickAmount == 0)
+		// {
 			this.Cooldown = 0
 			this.ClickAmount = this.MaxClickAmount
-		}
+		// }
 
 		var clickValue = this.ClickValue * (this.DogToy.IsDogToyActivated()?this.DogData.DogToyClickMoneyModifier:1);
 

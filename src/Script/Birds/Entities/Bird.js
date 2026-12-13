@@ -112,6 +112,11 @@ export default class Bird
 		if(this.Y + (this.Size * 2) < y)
 			return;
 
+		this.Defeat()
+	}
+
+	Defeat()
+	{
 		this.Hp -= 1
 
 		if(this.Hp > 0)
@@ -142,5 +147,4 @@ export default class Bird
 			GiveBirdReward()
 		}
 	}
-
 }

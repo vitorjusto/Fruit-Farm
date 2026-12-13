@@ -10,7 +10,7 @@ export default class BeeManager
 
 	UpgradePriceBase = 10
 	MaxCooldownBase = 2
-
+	CooldownModifier = 1
 	constructor(context, canvas)
 	{
 		this.context = context
@@ -50,7 +50,7 @@ export default class BeeManager
 
 		this.context.drawImage(this.image, 460, 350, 128, 128)
 
-		this.Cooldown += deltaTime * this.BeeCoffee.GetMultiplier()
+		this.Cooldown += deltaTime * this.BeeCoffee.GetMultiplier() * this.CooldownModifier
 
 		if(this.Cooldown >= this.MaxCooldown)
 		{
