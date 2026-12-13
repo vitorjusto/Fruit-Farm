@@ -4,6 +4,7 @@ import { EMissionType } from '../Missions/Enums/EMissionType'
 import MissionAction from '../Missions/Entities/MissionAction'
 import DogData from '../Dog/Entity/DogData'
 import DogToy from '../Dog/Entity/DogToy'
+import { DogBranchUpgradeBehaviorClick } from '../Dog/Functions/DogBranchUpgradeBehavior'
 export default class DogManager
 {
 	ClickValue = 10
@@ -34,7 +35,7 @@ export default class DogManager
 		this.DogData = new DogData()
 
 		this.UpdateData()
-
+		this.Cooldown = this.MaxCooldown
 	}
 
 	Update(deltaTime)
@@ -47,14 +48,14 @@ export default class DogManager
 			return;
 		
 
-		if(this.Cooldown > 0)
+		if(this.Cooldown >= this.MaxCooldown)
 		{
-			this.Cooldown -= deltaTime * (this.DogToy.IsDogToyActivated()?this.DogData.DogToyCoowdownModifier:1)
+			this.context.drawImage(this.image, 0, 0, 32, 32, this.X, this.Y, 64, 64);
+		}
+		else
+		{
+			this.Cooldown += deltaTime * (this.DogToy.IsDogToyActivated()?this.DogData.DogToyCoowdownModifier:1)
     		this.context.drawImage(this.image, 0, 32, 32, 32, this.X, this.Y, 64, 64);
-
-		}else
-		{
-    		this.context.drawImage(this.image, 0, 0, 32, 32, this.X, this.Y, 64, 64);
 		}
 
 	}
@@ -72,13 +73,16 @@ export default class DogManager
 
 		if(this.DogData.Level == 25)
 			this.DogData.BranchUpgrade = GetBranchUpgradeCollection(this.DogData.BranchUpgradeId)
+		if(this.DogData.Level == 50)
+			this.DogData.BranchUpgrade = GetBranchUpgradeCollection(this.DogData.BranchUpgradeId)
+
 	}
 
 	UpdateData()
 	{
-		this.UpgradePrice = this.DogData.UpgradePriceBase + this.DogData.Level
-		this.ClickValue = this.DogData.ClickValueBase + this.DogData.Level
-		this.MaxClickAmount = this.DogData.MaxClickAmountBase + this.DogData.Level
+		this.UpgradePrice = this.DogData.UpgradePriceBase * (1.15 ** (this.DogData.Level))
+		this.ClickValue = this.DogData.ClickValueBase * (1.10 ** (this.DogData.Level))
+		this.MaxClickAmount = Math.floor((this.DogData.MaxClickAmountBase + this.DogData.Level + (1.03 ** (this.DogData.Level))))
 	}
 
 	PetDog()
@@ -86,7 +90,7 @@ export default class DogManager
 		if(this.DogData.Level == 0)
 			return 0;
 
-		if(this.Cooldown > 0)
+		if(this.Cooldown < this.MaxCooldown)
 			return 0;
 
 		gameManager.MissionManager.MissionAction(new MissionAction(EMissionType.PetDog, 0, 1))
@@ -94,34 +98,24 @@ export default class DogManager
 		gameManager.StatisticsManager.GlobalStats.MoneyGetByDog += this.ClickValue * (this.DogToy.IsDogToyActivated()?this.DogData.DogToyClickMoneyModifier:1)
 		
 		this.ClickAmount -= 1
-
+		
 		if(this.ClickAmount == 0)
 		{
-			this.Cooldown = this.MaxCooldown
+			this.Cooldown = 0
 			this.ClickAmount = this.MaxClickAmount
 		}
 
-		return this.ClickValue * (this.DogToy.IsDogToyActivated()?this.DogData.DogToyClickMoneyModifier:1);
+		var clickValue = this.ClickValue * (this.DogToy.IsDogToyActivated()?this.DogData.DogToyClickMoneyModifier:1);
+
+		return DogBranchUpgradeBehaviorClick(this, clickValue)
 	}
 
 	Reset()
 	{
-		this.DogData.Level = 0
+		var dogToyExpireDate = this.DogData.DogToyExpireDate
+		this.DogData = new DogData()
+		this.DogData.DogToyExpireDate = dogToyExpireDate
 
-		this.DogData.BranchUpgrade = null
-		
 		this.UpdateData()
 	}
-
-	// ActivateDogToy()
-	// {
-	// 	const currentDate = new Date();
-	// 	currentDate.setHours(currentDate.getHours() + 3);
-	// 	this.DogData.DogToyExpireDate = currentDate;
-	// }
-
-	// IsDogToyActivated()
-	// { 
-	// 	return new Date(this.DogData.DogToyExpireDate) > new Date();
-	// }
 }

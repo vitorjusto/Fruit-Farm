@@ -7,7 +7,7 @@ import {GetNextFruit} from '../Factories/FruitFactory'
 import MissionAction from '../../Missions/Entities/MissionAction'
 import { EMissionType } from '../../Missions/Enums/EMissionType'
 import { EPeriod, ESeason } from '../Enums/FruitsEnums'
-
+import {SellingPriceBranchUpgradeModifier } from '../Functions/FruitBranchUpgradeBehavior'
 export default class FruitSpawner
 {
 	context;
@@ -118,7 +118,8 @@ export default class FruitSpawner
 
 	GetSellingPrice()
 	{
-		return this.SellingPrice * gameManager.PrestigeManager.GetFruitValuePrestigeModifier() * gameManager.treeManager.SellingPriceModifier  * (this.HoneyCooldown > 0? 3: 1);
+		var fruitPrice = this.SellingPrice * gameManager.PrestigeManager.GetFruitValuePrestigeModifier() * gameManager.treeManager.SellingPriceModifier  * (this.HoneyCooldown > 0? 3: 1);
+		return SellingPriceBranchUpgradeModifier(fruitPrice)
 	}
 
 	GetUpgradePrice()
@@ -196,7 +197,9 @@ export default class FruitSpawner
 
 	GetNextSellingPrice()
 	{
-		return (this.SellingPriceBase * (this.Level+ 1)) * gameManager.treeManager.SellingPriceModifier
+		var fruitPrice = (this.SellingPriceBase * (this.Level+ 1)) * gameManager.treeManager.SellingPriceModifier
+		
+		return SellingPriceBranchUpgradeModifier(fruitPrice)
 	}
 
 	UpdateBranchUpgrade(id)

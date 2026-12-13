@@ -11,7 +11,10 @@ export default class DogData
 	UpgradePriceBase = 1
 	ClickValueBase = 10
 	MaxClickAmountBase = 10
+	MaxCooldownBase = 10
 
 	BranchUpgrade = null
 	BranchUpgradeId = 1
+
+	IsHunter = false;
 }
