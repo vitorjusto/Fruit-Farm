@@ -214,7 +214,7 @@ export default function UtilityStoreBaseContainer()
 		setSelectedBranchUpgradeAction(() => (id) => ChangeBeeBranchUpgrade(gameManager.BeeManager, id))
 
 		setSelectedOnItemUsed(() => () =>  {
-			if(gameManager.BeeManager.IsCoffeActivated())
+			if(gameManager.BeeManager.BeeCoffee.IsActivated())
 			{
 				Swal.fire({
 					title: "You aready using this item.",
@@ -242,7 +242,7 @@ export default function UtilityStoreBaseContainer()
 					if (result.isConfirmed) 
 					{
 						gameManager.ItemManager.CoffeCount -= 1
-						gameManager.BeeManager.ActivateCoffe()
+						gameManager.BeeManager.BeeCoffee.Activate()
 					}
 					});
 			

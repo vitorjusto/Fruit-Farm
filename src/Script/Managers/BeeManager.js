@@ -1,62 +1,67 @@
 import { gameManager } from '../../App'
 import { GetBranchUpgradeCollection } from '../../Script/BranchUpgrade/Functions/BeeBranchUpgrade'
-
+import BeeCoffee from '../Bees/Entities/BeeCoffee'
 export default class BeeManager
 {
 	BranchUpgrade = null
+
 	Cooldown = 0
 	MaxCooldown = 2
 
-	UpgradePriceBase = 10;
-	MaxCooldownBase = 2;
+	UpgradePriceBase = 10
+	MaxCooldownBase = 2
+
 	constructor(context, canvas)
 	{
 		this.context = context
 		this.canvas = canvas
 
-		this.Reset()
-		
-    	this.image = new Image();
-   		this.image.src = `/assets/Bees/honeycomb.png`;
-    	this.image.onload = () => {
-    	  this.ImageLoaded = true
-    	};
-    	this.image.onerror = (e) => {
-    	  console.log(e)
-    	};
+		this.BeeCoffee = new BeeCoffee(this)
 
-		this.CoffeExpireDate = new Date(0)
+		this.Reset()
+
+		this.image = new Image()
+		this.image.src = `/assets/Bees/honeycomb.png`
+		this.image.onload = () => {
+			this.ImageLoaded = true
+		}
+		this.image.onerror = (e) => {
+			console.log(e)
+		}
 	}
 
 	IsCoffeActivated()
 	{
-		return new Date(this.CoffeExpireDate) > new Date();
+		return this.BeeCoffee.IsActivated()
+	}
+
+	ActivateCoffe()
+	{
+		this.BeeCoffee.Activate()
 	}
 
 	Update(deltaTime)
 	{
 		if(this.Level == 0)
-			return;
-		
+			return
+
 		if(!this.ImageLoaded)
-			return;
+			return
 
-    	this.context.drawImage(this.image, 460, 350, 128, 128);
+		this.context.drawImage(this.image, 460, 350, 128, 128)
 
-		this.Cooldown -= deltaTime * (this.IsCoffeActivated()?2:1)
+		this.Cooldown += deltaTime * this.BeeCoffee.GetMultiplier()
 
-		if(this.IsCoffeActivated())
-			this.CoffeCooldown -= deltaTime;
-
-		if(this.Cooldown <= 0)
+		if(this.Cooldown >= this.MaxCooldown)
+		{
+			this.Cooldown = 0
 			this.CollectFruit()
+		}
 	}
 
 	CollectFruit()
 	{
-		this.Cooldown += this.MaxCooldown
-
-		for (let i = 0; i < gameManager.PrestigeManager.GetBeesPrestigeModifier(); i++) 
+		for (let i = 0; i < gameManager.PrestigeManager.GetBeesPrestigeModifier(); i++)
 		{
 			gameManager.StatisticsManager.GlobalStats.FruitsCollectedByBees += 1
 			gameManager.fruitManager.FruitsSpawners.toSorted(function(x, y) {return x.FruitsSpawned.length - y.FruitsSpawned.length }).toReversed()[0].CollectFruit()
@@ -66,13 +71,13 @@ export default class BeeManager
 	Upgrade()
 	{
 		if(gameManager.money < this.UpgradePrice)
-			return;
+			return
 
 		gameManager.StatisticsManager.GlobalStats.TotalBeesUpgrades += 1
 		gameManager.setMoney(gameManager.money - this.UpgradePrice)
 
-		this.UpdateData()
 		this.Level += 1
+		this.UpdateData()
 
 		if(this.Level == 25)
 			this.BranchUpgrade = GetBranchUpgradeCollection(this.BranchUpgradeId)
@@ -95,12 +100,5 @@ export default class BeeManager
 
 		this.Cooldown = 0
 		this.UpdateData()
-	}
-
-	ActivateCoffe()
-	{
-		const currentDate = new Date();
-		currentDate.setHours(currentDate.getHours() + 2);
-		this.CoffeExpireDate = currentDate;
 	}
 }
