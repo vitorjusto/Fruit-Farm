@@ -3,6 +3,7 @@ import Flower from '../Flowers/Entities/Flower'
 import { EMissionType } from '../Missions/Enums/EMissionType';
 import MissionAction from '../Missions/Entities/MissionAction';
 import NewFlowerAvailable from '../Flowers/Entities/NewFlowerAvailable';
+import { FlowerData } from '../Flowers/Entities/FlowerData';
 export default class FlowerManager
 {
 	Context;
@@ -19,6 +20,7 @@ export default class FlowerManager
 
 		this.AvailableFlowers = []
 		this.AvailableFlowers.push(new NewFlowerAvailable("Daisy", 20, 20, 0.5))
+
 	}
 
 	Update(deltaTime)
@@ -78,9 +80,18 @@ export default class FlowerManager
 
 		return total
 	}
+
 	Reset()
 	{
 		this.Flowers = [];
 		this.MaxFlowers = 4;
+	}
+
+	GetFlowerData()
+	{
+		var data = new FlowerData()
+		data.MoneyPerSeconds = this.GetTotalMoneyPerSecond()
+
+		return data;
 	}
 }

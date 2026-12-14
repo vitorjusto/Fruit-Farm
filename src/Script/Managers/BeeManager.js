@@ -1,6 +1,7 @@
 import { gameManager } from '../../App'
 import { GetBranchUpgradeCollection } from '../../Script/BranchUpgrade/Functions/BeeBranchUpgrade'
 import BeeCoffee from '../Bees/Entities/BeeCoffee'
+import BeeData from '../Bees/Entities/BeeData'
 export default class BeeManager
 {
 	BranchUpgrade = null
@@ -8,9 +9,6 @@ export default class BeeManager
 	Cooldown = 0
 	MaxCooldown = 2
 
-	UpgradePriceBase = 10
-	MaxCooldownBase = 2
-	CooldownModifier = 1
 	constructor(context, canvas)
 	{
 		this.context = context
@@ -18,6 +16,7 @@ export default class BeeManager
 
 		this.BeeCoffee = new BeeCoffee(this)
 
+		this.BeeData = new BeeData()
 		this.Reset()
 
 		this.image = new Image()
@@ -42,7 +41,7 @@ export default class BeeManager
 
 	Update(deltaTime)
 	{
-		if(this.Level == 0)
+		if(this.BeeData.Level == 0)
 			return
 
 		if(!this.ImageLoaded)
@@ -50,7 +49,7 @@ export default class BeeManager
 
 		this.context.drawImage(this.image, 460, 350, 128, 128)
 
-		this.Cooldown += deltaTime * this.BeeCoffee.GetMultiplier() * this.CooldownModifier
+		this.Cooldown += deltaTime * this.BeeCoffee.GetMultiplier() * this.BeeData.CooldownModifier
 
 		if(this.Cooldown >= this.MaxCooldown)
 		{
@@ -61,7 +60,7 @@ export default class BeeManager
 
 	CollectFruit()
 	{
-		for (let i = 0; i < gameManager.PrestigeManager.GetBeesPrestigeModifier(); i++)
+		for (let i = 0; i < gameManager.PrestigeManager.GetBeesPrestigeModifier() * this.BeeData.BeesAmount; i++)
 		{
 			gameManager.StatisticsManager.GlobalStats.FruitsCollectedByBees += 1
 			gameManager.fruitManager.FruitsSpawners.toSorted(function(x, y) {return x.FruitsSpawned.length - y.FruitsSpawned.length }).toReversed()[0].CollectFruit()
@@ -76,29 +75,29 @@ export default class BeeManager
 		gameManager.StatisticsManager.GlobalStats.TotalBeesUpgrades += 1
 		gameManager.setMoney(gameManager.money - this.UpgradePrice)
 
-		this.Level += 1
+		this.BeeData.Level += 1
 		this.UpdateData()
 
-		if(this.Level == 25)
-			this.BranchUpgrade = GetBranchUpgradeCollection(this.BranchUpgradeId)
-		else if(this.Level == 50)
-			this.BranchUpgrade = GetBranchUpgradeCollection(this.BranchUpgradeId)
+		if(this.BeeData.Level == 25)
+			this.BeeData.BranchUpgrade = GetBranchUpgradeCollection(this.BeeData.BranchUpgradeId)
+		else if(this.BeeData.Level == 50)
+			this.BeeData.BranchUpgrade = GetBranchUpgradeCollection(this.BeeData.BranchUpgradeId)
 	}
 
 	UpdateData()
 	{
-		this.UpgradePrice = this.UpgradePriceBase + this.Level
-		this.MaxCooldown = this.MaxCooldownBase - (this.Level * 0.01)
+		this.UpgradePrice = this.BeeData.UpgradePriceBase + this.BeeData.Level
+		this.MaxCooldown = this.BeeData.MaxCooldownBase - (this.BeeData.Level * 0.01)
 	}
 
 	Reset()
 	{
-		this.Level = 0
+		this.BeeData.Level = 0
 
-		this.BranchUpgradeId = 1
-		this.BranchUpgrade = null
+		this.BeeData.BranchUpgradeId = 1
+		this.BeeData.BranchUpgrade = null
 
-		this.Cooldown = 0
+		this.BeeData.Cooldown = 0
 		this.UpdateData()
 	}
 }

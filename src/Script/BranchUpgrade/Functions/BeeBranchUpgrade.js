@@ -3,24 +3,39 @@ import BranchUpgrade from '../Entities/BranchUpgrade'
 
 export function ChangeBeeBranchUpgrade(beesManager, id)
 {
-	beesManager.BranchUpgradeId = id
-	beesManager.BranchUpgrade = null;
+	beesManager.BeeData.BranchUpgradeId = id
+	beesManager.BeeData.BranchUpgrade = null;
 
-	// if(id == 2)//More BIG
-	// {
-	// 	fruitSpawner.MaxSpawnCooldown *= 3
-	// 	fruitSpawner.MaxSize /= 2
-	// 	fruitSpawner.SellingPrice *= 3
-	// }else if(id == 3)//More Delicius
-	// {
-	// 	fruitSpawner.SellingPrice *= 1.5
-	// 	fruitSpawner.UpgradePrice *= 1.5
-	// }else if(id == 4)//More Genetic
-	// {
-	// 	fruitSpawner.MaxSpawnCooldown /= 1.5
-	// 	fruitSpawner.MaxSize *= 2
-	// 	fruitSpawner.SellingPrice /= 1.5
-	// }
+	if(id == 2)//More Bees
+	{
+		beesManager.BeeData.BeesAmount *= 3
+		beesManager.BeeData.UpgradePriceBase *= 2
+	}else if(id == 3)//More Eficient
+	{
+		beesManager.BeeData.CooldownModifier *= 0.5
+		beesManager.BeeData.FlowerCollectingTime *= 1.5
+	}else if(id == 4)//More Workaholic
+	{
+		beesManager.BeeData.CooldownModifier *= 2
+		beesManager.BeeData.FlowerCollectingTime *= 0.5
+	}
+
+	//* Gen 2
+	if(id == 5)//More TeamWork
+	{
+		beesManager.BeeData.FlowerCollectingTime *= 1.5
+		beesManager.BeeData.FlowerCollectingBonus *= 1.5
+	}else if(id == 6)//Beeses
+	{
+		beesManager.BeeData.BeesAmount *= 3
+		beesManager.BeeData.UpgradePriceBase *= 2
+	}else if(id == 7)//More Layoff
+	{
+		beesManager.BeeData.BeesAmount *= 0.7
+		beesManager.BeeData.UpgradePriceBase /= 4
+	}
+
+	beesManager.UpdateData()
 }
 
 export function GetBranchUpgradeCollection(id)
@@ -29,7 +44,7 @@ export function GetBranchUpgradeCollection(id)
 		return new BranchUpgradeCollection(
 								new BranchUpgrade(2, "More Bees", "Triples the number of bees but doubles the price Upgrade."),
 								new BranchUpgrade(3, "More Eficient", "Bees collect fewer fruits, but the time spent obtaining flowers while out increases."),
-								new BranchUpgrade(4, "More Workaholic", "the bees' cooldown is reduced, but the time spent harvesting flowers while you are away is also slightly reduced."),
+								new BranchUpgrade(4, "More Workaholic", "the bees' cooldown is reduced, but the time spent harvesting flowers while you are away is also reduced."),
 							)
 	if(id == 2)
 		return new BranchUpgradeCollection(

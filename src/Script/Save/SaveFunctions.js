@@ -47,10 +47,8 @@ function GetSaveData()
 	//DogManager
 	saveData.DogData = gameManager.DogManager.DogData
 
-	saveData.BeeData.Level = gameManager.BeeManager.Level
-	saveData.BeeData.BranchUpgrade = gameManager.BeeManager.BranchUpgrade
-	saveData.BeeData.CoffeExpireDate = gameManager.BeeManager.CoffeExpireDate
-	saveData.BeeData.BranchUpgradeId = gameManager.BeeManager.BranchUpgradeId
+	saveData.BeeData = gameManager.BeeManager.BeeData
+	saveData.FlowerData = gameManager.flowerManager.GetFlowerData()
 
 	saveData.BirdData = gameManager.BirdManager.BirdData
 
@@ -82,11 +80,9 @@ function LoadData(saveData)
 	gameManager.DogManager.UpdateData()
 	
 	//Bee Manager
-	gameManager.BeeManager.Level = saveData.BeeData.Level
-	gameManager.BeeManager.BranchUpgrade = saveData.BeeData.BranchUpgrade
-	gameManager.BeeManager.CoffeExpireDate = saveData.BeeData.CoffeExpireDate
-	gameManager.BeeManager.BranchUpgradeId = saveData.BeeData.BranchUpgradeId
+	gameManager.BeeManager.BeeData = saveData.BeeData
 	gameManager.BeeManager.UpdateData()
+	CalculateMoneyGotWhenOut(saveData)
 
 	//Bird Manager
 	gameManager.BirdManager.BirdData = saveData.BirdData
@@ -106,4 +102,20 @@ function LoadData(saveData)
 	gameManager.seedManager.SetPinkSeed(saveData.SeedData.PinkSeed)
 	gameManager.seedManager.SetGoldSeed(saveData.SeedData.GoldSeed)
 	gameManager.seedManager.SetRareSeed(saveData.SeedData.RareSeed)
+}
+
+function CalculateMoneyGotWhenOut(saveData)
+{
+	// dataDoUltimoSave pode ser um Date ou um timestamp em ms
+	const lastSave = new Date(saveData.SaveDate).getTime();
+
+	let outSeconds = (Date.now() - lastSave) / 1000;
+
+  // Protege contra data no futuro (relógio alterado)
+	if (outSeconds < 0) outSeconds = 0;
+
+	const maxSeconds = saveData.BeeData.FlowerCollectingTime * 3600;
+	const totalSeconds = Math.min(outSeconds, maxSeconds);
+
+	console.log("Money Get: " + saveData.FlowerData.MoneyPerSeconds * totalSeconds * saveData.BeeData.FlowerCollectingBonus)
 }

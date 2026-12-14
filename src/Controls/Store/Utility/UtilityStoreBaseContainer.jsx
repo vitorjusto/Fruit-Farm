@@ -196,7 +196,7 @@ export default function UtilityStoreBaseContainer()
 	function onBeesSelected()
 	{
 		setSelectedName("Bees")
-		setSelectedLevel(gameManager.BeeManager.Level)
+		setSelectedLevel(gameManager.BeeManager.BeeData.Level)
 		setSelectedDescription("Helps you collect fruits and flowers when you go away.")
 		
 		setSelectedUpgradeText1("Fruits Collect Coowldown")
@@ -210,8 +210,8 @@ export default function UtilityStoreBaseContainer()
 		setSelectedUpgradePrice(ConvertMoneyNumber(gameManager.BeeManager.UpgradePrice))
 		setSelectUpgradeAction(() => onBeeUpgrade)
 
-		setSelectedBranchUpgrade(gameManager.BeeManager.BranchUpgrade)
-		setSelectedBranchUpgradeAction(() => (id) => ChangeBeeBranchUpgrade(gameManager.BeeManager, id))
+		setSelectedBranchUpgrade(gameManager.BeeManager.BeeData.BranchUpgrade)
+		setSelectedBranchUpgradeAction(() => (id) =>  { ChangeBeeBranchUpgrade(gameManager.BeeManager, id); onBeesSelected()})
 
 		setSelectedOnItemUsed(() => () =>  {
 			if(gameManager.BeeManager.BeeCoffee.IsActivated())
