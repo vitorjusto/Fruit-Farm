@@ -10,8 +10,13 @@ export default class BeeData
 	SpeedModifier = 1
 	BeesAmount = 1
 	FruitPriceModifier = 1
+	FruitCollectingTime = 2//in Hours
 	FlowerCollectingTime = 2//in Hours
 	FlowerCollectingBonus = 1
+
+	//Average production, measured by BeeProduction
+	FruitsPerSecond = 0
+	FruitsMoneyPerSecond = 0
 
 	Level = 0
 

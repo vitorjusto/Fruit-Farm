@@ -1,6 +1,7 @@
 import { gameManager } from "../../App"
 import { SaveData } from "../Save/SaveData";
 import BeeData from "../Bees/Entities/BeeData";
+import { CollectBeeOfflineProduction } from "../Bees/Functions/BeeOfflineProduction";
 
 export function SaveGame()
 {
@@ -83,7 +84,7 @@ function LoadData(saveData)
 	//Bee Manager
 	gameManager.BeeManager.BeeData = Object.assign(new BeeData(), saveData.BeeData)
 	gameManager.BeeManager.UpdateData()
-	CalculateMoneyGotWhenOut(saveData)
+	CollectBeeOfflineProduction(saveData)
 
 	//Bird Manager
 	gameManager.BirdManager.BirdData = saveData.BirdData
@@ -103,26 +104,4 @@ function LoadData(saveData)
 	gameManager.seedManager.SetPinkSeed(saveData.SeedData.PinkSeed)
 	gameManager.seedManager.SetGoldSeed(saveData.SeedData.GoldSeed)
 	gameManager.seedManager.SetRareSeed(saveData.SeedData.RareSeed)
-}
-
-function CalculateMoneyGotWhenOut(saveData)
-{
-	if(saveData.BeeData.Level == 0)
-		return
-
-	// dataDoUltimoSave pode ser um Date ou um timestamp em ms
-	const lastSave = new Date(saveData.SaveDate).getTime();
-
-	let outSeconds = (Date.now() - lastSave) / 1000;
-
-  // Protege contra data no futuro (relógio alterado)
-	if (outSeconds < 0) outSeconds = 0;
-
-	const maxSeconds = saveData.BeeData.FlowerCollectingTime * 3600;
-	const totalSeconds = Math.min(outSeconds, maxSeconds);
-
-	const moneyCollected = saveData.FlowerData.MoneyPerSeconds * totalSeconds * saveData.BeeData.FlowerCollectingBonus
-
-	gameManager.AddMoney(moneyCollected)
-	gameManager.StatisticsManager.GlobalStats.MoneyCollectedByBees += moneyCollected
 }

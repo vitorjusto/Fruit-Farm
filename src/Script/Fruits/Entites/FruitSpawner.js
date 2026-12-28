@@ -129,7 +129,8 @@ export default class FruitSpawner
 
 	HarvestFruits()
 	{
-		var total = this.FruitsSpawned.length * this.GetSellingPrice()
+		var sellingPrice = this.GetSellingPrice()
+		var total = this.FruitsSpawned.length * sellingPrice
 		gameManager.PrestigeManager.AddFruitSellCount(this.FruitsSpawned.length)
 
 		gameManager.MissionManager.MissionAction(new MissionAction(EMissionType.CollectFruit, 0, this.FruitsSpawned.length))
@@ -137,6 +138,8 @@ export default class FruitSpawner
 
 		gameManager.StatisticsManager.GlobalStats.FruitSold(total, this.FruitsSpawned.length)
 		gameManager.StatisticsManager.FruitsStats.AddFruitCollected(this.FruitName, this.BranchUpgradeId, total, this.FruitsSpawned.length)
+
+		this.FruitsSpawned.forEach(fruit => gameManager.RewardPopupManager.ShowMoney(fruit.X, fruit.Y, sellingPrice))
 
 		this.FruitsHarvestedBuffer = this.FruitsSpawned
 		this.FruitsSpawned = []
@@ -149,10 +152,11 @@ export default class FruitSpawner
 		return this.FruitsSpawned.filter(fruit => !fruit.IsTargeted)
 	}
 
+	// * Returns the money received
 	CollectFruit(fruit, priceModifier = 1)
 	{
 		if(!this.FruitsSpawned.includes(fruit))//Already harvested by the player
-			return;
+			return 0;
 
 		var sellingPrice = this.GetSellingPrice() * priceModifier
 
@@ -167,6 +171,8 @@ export default class FruitSpawner
 		this.FruitsSpawned = this.FruitsSpawned.filter(x => x != fruit)
 		gameManager.AddMoney(sellingPrice)
 		gameManager.PrestigeManager.AddFruitSellCount(1)
+
+		return sellingPrice
 	}
 
 	UpgradeFruit()

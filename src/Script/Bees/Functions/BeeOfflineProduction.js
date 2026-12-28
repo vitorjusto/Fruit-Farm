@@ -1,0 +1,47 @@
+import { gameManager } from "../../../App"
+import { ConvertIntegerNumber, ConvertMoneyNumber } from "../../Shareds/Functions/NumberConverter"
+import Swal from 'sweetalert2'
+
+const MIN_SECONDS_TO_NOTIFY = 60
+
+export function CollectBeeOfflineProduction(saveData)
+{
+	const beeData = gameManager.BeeManager.BeeData
+
+	if(beeData.Level == 0)
+		return
+
+	// Protege contra data no futuro (relógio alterado)
+	const outSeconds = Math.max(0, (Date.now() - new Date(saveData.SaveDate).getTime()) / 1000)
+
+	const flowerSeconds = Math.min(outSeconds, beeData.FlowerCollectingTime * 3600)
+	const fruitSeconds = Math.min(outSeconds, beeData.FruitCollectingTime * 3600)
+
+	const fruits = Math.floor(beeData.FruitsPerSecond * fruitSeconds)
+	const fruitsMoney = beeData.FruitsMoneyPerSecond * fruitSeconds
+	const flowersMoney = saveData.FlowerData.MoneyPerSeconds * flowerSeconds * beeData.FlowerCollectingBonus
+	const money = fruitsMoney + flowersMoney
+
+	gameManager.AddMoney(money)
+	gameManager.StatisticsManager.GlobalStats.MoneyCollectedByBees += money
+	gameManager.StatisticsManager.GlobalStats.FruitsCollectedByBees += fruits
+
+	if(outSeconds >= MIN_SECONDS_TO_NOTIFY && money > 0)
+		ShowOfflineProduction(money, fruits)
+}
+
+function ShowOfflineProduction(money, fruits)
+{
+	Swal.fire({
+		title: 'Welcome back!',
+		html: `
+			<div style="background: url('/assets/Bees/Bee.png'); image-rendering: pixelated; width: 32px; height: 32px; scale: 3; margin: 30px auto"></div>
+			<p>While you were away, your bees collected:</p>
+			<div class="PopupSubContainerSmall PopupSubContainerAchivment"><p>Money</p><p>$${ConvertMoneyNumber(money)}</p></div>
+			<div class="PopupSubContainerSmall PopupSubContainerAchivment"><p>Fruits</p><p>${ConvertIntegerNumber(fruits)}</p></div>`,
+		confirmButtonText: 'OK',
+		background: 'var(--container)',
+		color: 'var(--text-white)',
+		confirmButtonColor: 'var(--button-background-color)',
+	})
+}

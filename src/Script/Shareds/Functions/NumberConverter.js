@@ -37,3 +37,9 @@ export function ConvertMoneyNumber(num)
     const suffix = SUFFIXES[tier - 1];
     return scaled.toPrecision(3) + suffix;
 }
+
+// * Same suffixes, but without decimal places in small numbers (used for things that can be counted, like fruits and seeds)
+export function ConvertIntegerNumber(num)
+{
+    return num < 1000? Math.floor(num).toString(): ConvertMoneyNumber(num);
+}

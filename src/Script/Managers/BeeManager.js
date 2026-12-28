@@ -2,8 +2,10 @@ import { gameManager } from '../../App'
 import { GetBranchUpgradeCollection } from '../../Script/BranchUpgrade/Functions/BeeBranchUpgrade'
 import BeeCoffee from '../Bees/Entities/BeeCoffee'
 import BeeData from '../Bees/Entities/BeeData'
+import BeeProduction from '../Bees/Entities/BeeProduction'
 import BeeSwarm from '../Bees/Entities/BeeSwarm'
 import { BeeBranchUpgradeBehaviorCollect } from '../Bees/Functions/BeeBranchUpgradeBehavior'
+import Vector2 from '../Shareds/ValueObjects/Vector2'
 export default class BeeManager
 {
 	BranchUpgrade = null
@@ -18,8 +20,8 @@ export default class BeeManager
 
 		this.BeeCoffee = new BeeCoffee(this)
 
-		this.X = 460
-		this.Y = 350
+		this.X = 480
+		this.Y = 390
 
 		this.Reset()
 
@@ -51,7 +53,10 @@ export default class BeeManager
 		if(!this.ImageLoaded)
 			return
 
-		this.context.drawImage(this.image, this.X, this.Y, 128, 128)
+		const sprite = this.GetSpritePosition()
+		this.context.drawImage(this.image, sprite.X, sprite.Y, 32, 32, this.X, this.Y, 64, 64)
+
+		this.BeeProduction.Update(deltaTime)
 
 		this.Cooldown += deltaTime * this.BeeCoffee.GetMultiplier() * this.BeeData.CooldownModifier
 
@@ -76,8 +81,26 @@ export default class BeeManager
 				return
 		
 			fruit.IsTargeted = true
-			this.BeeSwarm.SendBee(fruit, () => spawner.CollectFruit(fruit, this.BeeData.FruitPriceModifier))
+			this.BeeSwarm.SendBee(fruit, () => this.DeliverFruit(spawner, fruit))
 		}
+	}
+
+	DeliverFruit(spawner, fruit)
+	{
+		const price = spawner.CollectFruit(fruit, this.BeeData.FruitPriceModifier)
+
+		if(price == 0)
+			return
+
+		this.BeeProduction.AddFruit(price)
+		gameManager.RewardPopupManager.ShowMoney(fruit.X, fruit.Y, price)
+	}
+
+	GetSpritePosition()
+	{
+		const spriteId = this.BeeData.BranchUpgradeId - 1
+
+		return new Vector2((spriteId % 4) * 32, Math.floor(spriteId / 4) * 32)
 	}
 
 	Upgrade()
@@ -113,6 +136,7 @@ export default class BeeManager
 	{
 		this.BeeData = new BeeData()
 		this.BeeSwarm = new BeeSwarm(this.context, this.X, this.Y)
+		this.BeeProduction = new BeeProduction(this)
 		this.Cooldown = 0
 		this.UpdateData()
 	}

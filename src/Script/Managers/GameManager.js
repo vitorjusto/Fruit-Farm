@@ -9,6 +9,7 @@ import BirdManager from './BirdManager'
 import MissionManager from './MissionManager'
 import {ConvertMoneyNumber} from '../Shareds/Functions/NumberConverter'
 import StatisticsManager from './StatisticsManager'
+import RewardPopupManager from './RewardPopupManager'
 import { SaveGame, LoadGame } from '../Save/SaveFunctions'
 
 export default class GameManager
@@ -42,6 +43,7 @@ export default class GameManager
 		this.BeeManager = new BeeManager(this.context, this.canvas)
 		this.BirdManager = new BirdManager(this.context, this.canvas)
 		this.MissionManager = new MissionManager()
+		this.RewardPopupManager = new RewardPopupManager(this.context, this.canvas)
 
 		this.fruitManager = new FruitManager(this.context, this.canvas)
 		this.flowerManager = new FlowerManager(this.context, this.canvas)
@@ -99,7 +101,8 @@ export default class GameManager
 		this.fruitManager.Update(deltaTime)
 		this.flowerManager.Update(deltaTime)
 		this.BirdManager.Update(deltaTime)
-		this.BeeManager.BeeSwarm.Update(deltaTime)//Last one, so the bees are drawn in front of everything
+		this.BeeManager.BeeSwarm.Update(deltaTime)//After everything, so the bees are drawn in front
+		this.RewardPopupManager.Update(deltaTime)
   	}
 
 	HarvestFruits(event)

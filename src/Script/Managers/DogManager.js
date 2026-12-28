@@ -119,7 +119,10 @@ export default class DogManager
 
 		var clickValue = this.ClickValue * (this.DogToy.IsDogToyActivated()?this.DogData.DogToyClickMoneyModifier:1);
 
-		return DogBranchUpgradeBehaviorClick(this, clickValue)
+		clickValue = DogBranchUpgradeBehaviorClick(this, clickValue)
+		gameManager.RewardPopupManager.ShowMoney(this.X, this.Y - 24, clickValue)
+
+		return clickValue
 	}
 
 	Reset()

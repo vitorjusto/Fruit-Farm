@@ -2,7 +2,7 @@ import { gameManager } from "../../../App";
 import MissionAction from "../../Missions/Entities/MissionAction";
 
 import { EMissionType } from "../../Missions/Enums/EMissionType";
-import { GiveBirdReward } from "../Functions/BirdFunctions";
+import { GiveBirdRewards } from "../Functions/BirdFunctions";
 
 import { SpawnSmallBirds } from "../Factories/BirdFactory";
 export default class Bird
@@ -142,9 +142,6 @@ export default class Bird
 		gameManager.StatisticsManager.GlobalStats.TotalBirdsTakenDown += 1
 		gameManager.MissionManager.MissionAction(new MissionAction(EMissionType.BirdsTakendown, 0, 1))
 		
-		for (let index = 0; index < this.SeedAmount; index++) 
-		{
-			GiveBirdReward()
-		}
+		GiveBirdRewards(this)
 	}
 }

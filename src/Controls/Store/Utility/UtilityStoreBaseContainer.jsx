@@ -343,10 +343,12 @@ export default function UtilityStoreBaseContainer()
 		onBirdSelected()
 		
 	}
+	const beeSprite = gameManager.BeeManager.GetSpritePosition()
+
 	return(<div className={'ControlContent'}>
 				<div className={'StoreButtonsBase'}>
 					<StoreItemButton Icon={treeIcon} ItemName={"Tree"} onClick={onTreeSelected}/>
-					<StoreItemButton Icon={beeIcon} ItemName={"Bees"} onClick={onBeesSelected}/>
+					<StoreItemButton Icon={beeIcon} ItemName={"Bees"} onClick={onBeesSelected} SpriteX={beeSprite.X} SpriteY={beeSprite.Y}/>
 					<StoreItemButton Icon={dogIcon} ItemName={"Dog"} onClick={onDogSelected}/>
 					<StoreItemButton Icon={birdIcon} ItemName={"Bird"} onClick={onBirdSelected}/>
 				</div>
