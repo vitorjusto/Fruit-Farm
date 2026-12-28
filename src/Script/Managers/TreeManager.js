@@ -1,24 +1,16 @@
 import { gameManager } from '../../App'
 import { ESeason } from '../Fruits/Enums/FruitsEnums'
 import { GetBranchUpgradeCollection } from '../../Script/BranchUpgrade/Functions/TreeBranchUpgrade'
+import TreeData from '../Tree/Entities/TreeData'
 
 export default class TreeManager
 {
-	BranchUpgrade = null
-	Size = 100
-	FruitSpawnModifier = 1
-	NerfSeasonalFruits = false
+	TreeData = new TreeData()
 
 	constructor(context, canvas)
 	{
 		this.context = context
 		this.canvas = canvas
-
-		this.Reset();
-
-		this.SellingPriceModifier = 1
-		this.UpgradePriceModifier = 1
-		this.ManureCooldown = 0;
 
     	this.imgCope = new Image();
    		this.imgCope.src = `/assets/Tree/Cope.png`;
@@ -54,70 +46,64 @@ export default class TreeManager
     	this.context.fillRect(0, (this.canvas.height) - 60, this.canvas.width, 280);
 
 		if(this.IsManureActive())
-			this.ManureCooldown -= deltaTime
+			this.TreeData.ManureCooldown -= deltaTime
 	}
 
 	GetCurrentSeasonColor()
 	{
-		if(gameManager.PrestigeManager.CurrentSeason == ESeason.Summer)
+		if(gameManager.PrestigeManager.PrestigeData.CurrentSeason == ESeason.Summer)
 			return "rgba(0, 255, 0, 1)"
-		else if(gameManager.PrestigeManager.CurrentSeason == ESeason.Fall)
+		else if(gameManager.PrestigeManager.PrestigeData.CurrentSeason == ESeason.Fall)
 			return "rgb(255, 123, 0)"
-		else if(gameManager.PrestigeManager.CurrentSeason == ESeason.Winter)
+		else if(gameManager.PrestigeManager.PrestigeData.CurrentSeason == ESeason.Winter)
 			return "rgb(199, 236, 255)"
-		else if(gameManager.PrestigeManager.CurrentSeason == ESeason.Spring)
+		else if(gameManager.PrestigeManager.PrestigeData.CurrentSeason == ESeason.Spring)
 			return "rgb(240, 53, 215)"
 	}
 
 	Upgrade()
 	{
-		if(gameManager.money < this.UpgradePrice)
+		if(gameManager.money < this.TreeData.UpgradePrice)
 			return;
 
 		gameManager.StatisticsManager.GlobalStats.TotalTreeUpgrades += 1
 		
-		gameManager.AddMoney(-this.UpgradePrice)
+		gameManager.AddMoney(-this.TreeData.UpgradePrice)
 
-		this.UpgradePrice += 1
-		this.Size += 1
-		this.Level += 1
+		this.TreeData.UpgradePrice += 1
+		this.TreeData.Size += 1
+		this.TreeData.Level += 1
 
-		this.FruitSpawnModifier += 0.01
+		this.TreeData.FruitSpawnModifier += 0.01
 
-		if(this.Level == 25)
-			this.BranchUpgrade = GetBranchUpgradeCollection(this.BranchUpgradeId)
+		if(this.TreeData.Level == 25)
+			this.TreeData.BranchUpgrade = GetBranchUpgradeCollection(this.TreeData.BranchUpgradeId)
 	}
 
 	GetFruitSpawnModifier()
 	{
-		return this.FruitSpawnModifier * gameManager.PrestigeManager.GetTreeSpawnTimerPrestigeModifier() * (this.IsManureActive()?3:1)
+		return this.TreeData.FruitSpawnModifier * gameManager.PrestigeManager.GetTreeSpawnTimerPrestigeModifier() * (this.IsManureActive()?3:1)
 	}
 
 	GetNextFruitSpawnModifier()
 	{
-		return this.FruitSpawnModifier + 0.01
+		return this.TreeData.FruitSpawnModifier + 0.01
 	}
 	
 	Reset()
 	{
-		this.Level = 1
-		this.UpgradePrice = 1
-		this.Size = 100
-
-		this.BranchUpgradeId = 1
-		this.BranchUpgrade = null
-		this.FruitSpawnModifier = 1
-
-		this.NerfSeasonalFruits = false
+		var manureCooldown = this.TreeData.ManureCooldown
+		this.TreeData = new TreeData()
+		this.TreeData.ManureCooldown = manureCooldown
 	}
 
 	ActivateManure()
 	{
-		this.ManureCooldown = 14400;//4 hours
+		this.TreeData.ManureCooldown = 14400;//4 hours
 	}
 
 	IsManureActive()
 	{
-		return this.ManureCooldown > 0;
+		return this.TreeData.ManureCooldown > 0;
 	}
 }

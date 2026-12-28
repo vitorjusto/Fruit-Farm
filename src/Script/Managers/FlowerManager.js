@@ -3,13 +3,13 @@ import Flower from '../Flowers/Entities/Flower'
 import { EMissionType } from '../Missions/Enums/EMissionType';
 import MissionAction from '../Missions/Entities/MissionAction';
 import NewFlowerAvailable from '../Flowers/Entities/NewFlowerAvailable';
-import { FlowerData } from '../Flowers/Entities/FlowerData';
+import FlowerManagerData from '../Flowers/Entities/FlowerManagerData';
 export default class FlowerManager
 {
 	Context;
 	Canvas;
 	Flowers = [];
-	MaxFlowers = 4;
+	FlowerManagerData = new FlowerManagerData()
 
 	constructor(context, canvas)
 	{
@@ -42,11 +42,36 @@ export default class FlowerManager
 
 		gameManager.AddMoney(-newFlowerInfo.Value)
 
-		var newFlower = new Flower(this.Context, this.Flowers.length + 1, newFlowerInfo.BaseUpgradePrice, newFlowerInfo.BaseMoneyPerSeconds)
-		this.Flowers.push(newFlower)
+		var newFlower = this.PlantFlower(newFlowerInfo)
 
 		gameManager.StatisticsManager.GlobalStats.FlowersPurshased += 1
 		return newFlower.Id
+	}
+
+	PlantFlower(flowerInfo)
+	{
+		var flower = new Flower(this.Context, this.Flowers.length + 1, flowerInfo.FlowerName, flowerInfo.BaseUpgradePrice, flowerInfo.BaseMoneyPerSeconds)
+		this.Flowers.push(flower)
+
+		return flower
+	}
+
+	GetFlowersData()
+	{
+		return this.Flowers.map(flower => flower.FlowerData)
+	}
+
+	LoadFlowers(flowersData = [])
+	{
+		this.Flowers = []
+
+		for (const flowerData of flowersData) 
+		{
+			const flowerInfo = this.AvailableFlowers.find(info => info.FlowerName == flowerData.FlowerName)
+
+			if(flowerInfo)
+				this.PlantFlower(flowerInfo).LoadData(flowerData)
+		}
 	}
 
 	SellFlower(flowerId)
@@ -85,14 +110,6 @@ export default class FlowerManager
 	Reset()
 	{
 		this.Flowers = [];
-		this.MaxFlowers = 4;
-	}
-
-	GetFlowerData()
-	{
-		var data = new FlowerData()
-		data.MoneyPerSeconds = this.GetTotalMoneyPerSecond()
-
-		return data;
+		this.FlowerManagerData = new FlowerManagerData()
 	}
 }

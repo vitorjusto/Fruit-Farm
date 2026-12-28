@@ -3,21 +3,21 @@ import BranchUpgrade from '../Entities/BranchUpgrade'
 import { gameManager } from '../../../App';
 export function ChangeTreeBranchUpgrade(treeManager, id)
 {
-	treeManager.BranchUpgradeId = id
-	treeManager.BranchUpgrade = null;
+	treeManager.TreeData.BranchUpgradeId = id
+	treeManager.TreeData.BranchUpgrade = null;
 
 	if(id == 2)//More Tall
 	{
-		treeManager.Size += 200
-		treeManager.NerfSeasonalFruits = true
+		treeManager.TreeData.Size += 200
+		treeManager.TreeData.NerfSeasonalFruits = true
 	}else if(id == 3)//More Stronger
 	{
-		treeManager.SellingPriceModifier *= 1.5
-		treeManager.UpgradePriceModifier *= 1.5
+		treeManager.TreeData.SellingPriceModifier *= 1.5
+		treeManager.TreeData.UpgradePriceModifier *= 1.5
 	}else if(id == 4)//More Colorful
 	{
-		gameManager.flowerManager.MaxFlowers += 2
-		treeManager.FruitSpawnModifier += 10
+		gameManager.flowerManager.FlowerManagerData.MaxFlowers += 2
+		treeManager.TreeData.FruitSpawnModifier += 10
 	}
 }
 

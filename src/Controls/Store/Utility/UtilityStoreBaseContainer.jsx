@@ -41,21 +41,21 @@ export default function UtilityStoreBaseContainer()
 	function onTreeSelected()
 	{
 		setSelectedName("Tree")
-		setSelectedLevel(gameManager.treeManager.Level)
+		setSelectedLevel(gameManager.treeManager.TreeData.Level)
 		setSelectedDescription("This is where fruits come from")
 		
 		setSelectedUpgradeText1("Size")
-		setSelectedUpgradeValue1(gameManager.treeManager.Size)
-		setSelectedUpgradeNextValue1(gameManager.treeManager.Size + 1)
+		setSelectedUpgradeValue1(gameManager.treeManager.TreeData.Size)
+		setSelectedUpgradeNextValue1(gameManager.treeManager.TreeData.Size + 1)
 
 		setSelectedUpgradeText2("Fruit Spawn Timer Modifier")
 		setSelectedUpgradeValue2(ConvertMoneyNumber(gameManager.treeManager.GetFruitSpawnModifier()))
 		setSelectedUpgradeNextValue2(ConvertMoneyNumber(gameManager.treeManager.GetNextFruitSpawnModifier()))
 
-		setSelectedUpgradePrice(ConvertMoneyNumber(gameManager.treeManager.UpgradePrice))
+		setSelectedUpgradePrice(ConvertMoneyNumber(gameManager.treeManager.TreeData.UpgradePrice))
 		setSelectUpgradeAction(() => onTreeUpgrade)
 
-		setSelectedBranchUpgrade(gameManager.treeManager.BranchUpgrade)
+		setSelectedBranchUpgrade(gameManager.treeManager.TreeData.BranchUpgrade)
 		setSelectedBranchUpgradeAction(() => (id) => 
 			{
 				ChangeTreeBranchUpgrade(gameManager.treeManager, id)

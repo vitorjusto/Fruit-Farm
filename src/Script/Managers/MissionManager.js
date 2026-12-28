@@ -1,33 +1,30 @@
-import { EMissionType } from "../Missions/Enums/EMissionType";
 import MissionAction from "../Missions/Entities/MissionAction";
 import Mission from "../Missions/Entities/Mission";
 import { gameManager } from "../../App";
-import { GetMission, especificMissionObjectDTO } from "../Missions/Factories/MissionFactory";
+import { GetMission } from "../Missions/Factories/MissionFactory";
 import BlueSeed from '/assets/Seeds/BlueSeed.png'
 import Swal from 'sweetalert2';
+import MissionData from '../Missions/Entities/MissionData';
 
 export default class MissionManager
 {
 
-	GiftPoints = 0;
-	MaxGiftPoints = 4;
-	GiftsGet = 0;
-	constructor()
+	MissionData = new MissionData()
+
+	LoadData(missionData)
 	{
-		this.MissionsAccomplished = 0
-		this.dto = new especificMissionObjectDTO()
+		this.MissionData = Object.assign(new MissionData(), missionData)
 
-		this.Mission1 = new Mission(EMissionType.CollectFruit, 1, "Collect any fruit", 10);
-		this.Mission2 = new Mission(EMissionType.MoneyCollectedByFlower, 1, "Money collected by flower", 200);
-		this.Mission3 = new Mission(EMissionType.BirdsTakendown, 1, "Birds taken down", 10);
-
+		this.MissionData.Mission1 = Object.assign(new Mission(), this.MissionData.Mission1)
+		this.MissionData.Mission2 = Object.assign(new Mission(), this.MissionData.Mission2)
+		this.MissionData.Mission3 = Object.assign(new Mission(), this.MissionData.Mission3)
 	}
 
 	GetMissionHtml()
 	{
-		var html = this.GetMissionText(this.Mission1, 1)
-		html += this.GetMissionText(this.Mission2, 2)
-		html += this.GetMissionText(this.Mission3, 3)
+		var html = this.GetMissionText(this.MissionData.Mission1, 1)
+		html += this.GetMissionText(this.MissionData.Mission2, 2)
+		html += this.GetMissionText(this.MissionData.Mission3, 3)
 
 		html += `
 				<div style="display: flex; flex-direction: row; justify-content: space-between;">
@@ -39,7 +36,7 @@ export default class MissionManager
 										height: 30px;
 										width: 85%">
 											<div style="background: var(--Screen-Display-Light);
-												 width:${this.GiftPoints > this.MaxGiftPoints? '100': (this.GiftPoints / this.MaxGiftPoints) * 100}%;
+												 width:${this.MissionData.GiftPoints > this.MissionData.MaxGiftPoints? '100': (this.MissionData.GiftPoints / this.MissionData.MaxGiftPoints) * 100}%;
 												height: 30px">
 
 											</div>
@@ -66,18 +63,18 @@ export default class MissionManager
 
 	ClaimGift()
 	{
-		if(this.GiftPoints < this.MaxGiftPoints)
+		if(this.MissionData.GiftPoints < this.MissionData.MaxGiftPoints)
 			return;
 
-		this.GiftsGet += 1
-		this.GiftPoints -= this.MaxGiftPoints
-		this.MaxGiftPoints += 2
+		this.MissionData.GiftsGet += 1
+		this.MissionData.GiftPoints -= this.MissionData.MaxGiftPoints
+		this.MissionData.MaxGiftPoints += 2
 
-		if(this.GiftsGet%2 == 0)
+		if(this.MissionData.GiftsGet%2 == 0)
 				Swal.fire({
 							title: 'teste1',
 							});
-		else if(this.GiftsGet%2 == 1)
+		else if(this.MissionData.GiftsGet%2 == 1)
 				Swal.fire({
 							title: 'teste2',
 							});
@@ -85,25 +82,25 @@ export default class MissionManager
 
 	ClaimReward(missionId)
 	{
-		this.MissionsAccomplished += 1
-		this.GiftPoints += 1
-		gameManager.StatisticsManager.GlobalStats.MissionsAccomplished = this.MissionsAccomplished
+		this.MissionData.MissionsAccomplished += 1
+		this.MissionData.GiftPoints += 1
+		gameManager.StatisticsManager.GlobalStats.MissionsAccomplished = this.MissionData.MissionsAccomplished
 
 		if(missionId == 1)
-			this.Mission1 = GetMission(this.MissionsAccomplished, this.dto);
+			this.MissionData.Mission1 = GetMission(this.MissionData.MissionsAccomplished, this.MissionData.EspecificMissionObject);
 		if(missionId == 2)
-			this.Mission2 = GetMission(this.MissionsAccomplished, this.dto);
+			this.MissionData.Mission2 = GetMission(this.MissionData.MissionsAccomplished, this.MissionData.EspecificMissionObject);
 		if(missionId == 3)
-			this.Mission3 = GetMission(this.MissionsAccomplished, this.dto);
+			this.MissionData.Mission3 = GetMission(this.MissionData.MissionsAccomplished, this.MissionData.EspecificMissionObject);
 	}
 
 	MissionAction(missionAction)
 	{
-		if(missionAction.Type == this.Mission1.Type)
-			this.Mission1.Update(missionAction)
-		if(missionAction.Type == this.Mission2.Type)
-			this.Mission2.Update(missionAction)
-		if(missionAction.Type == this.Mission3.Type)
-			this.Mission3.Update(missionAction)
+		if(missionAction.Type == this.MissionData.Mission1.Type)
+			this.MissionData.Mission1.Update(missionAction)
+		if(missionAction.Type == this.MissionData.Mission2.Type)
+			this.MissionData.Mission2.Update(missionAction)
+		if(missionAction.Type == this.MissionData.Mission3.Type)
+			this.MissionData.Mission3.Update(missionAction)
 	}
 }

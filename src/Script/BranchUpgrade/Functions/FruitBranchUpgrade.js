@@ -3,23 +3,23 @@ import BranchUpgrade from '../Entities/BranchUpgrade'
 
 export function ChangeFruitBranchUpgrade(fruitSpawner, id)
 {
-	fruitSpawner.BranchUpgradeId = id
-	fruitSpawner.AvailableBranchUpgrade = null;
+	fruitSpawner.FruitData.BranchUpgradeId = id
+	fruitSpawner.FruitData.AvailableBranchUpgrade = null;
 
 	if(id == 2)//More BIG
 	{
-		fruitSpawner.CooldownBase *= 3
-		fruitSpawner.Size *= 2
-		fruitSpawner.SellingPriceBase *= 3
+		fruitSpawner.FruitData.CooldownModifier *= 3
+		fruitSpawner.FruitData.Size *= 2
+		fruitSpawner.FruitData.SellingPriceModifier *= 3
 	}else if(id == 3)//More Delicius
 	{
-		fruitSpawner.SellingPriceBase *= 1.5
-		fruitSpawner.UpgradePriceBase *= 1.5
+		fruitSpawner.FruitData.SellingPriceModifier *= 1.5
+		fruitSpawner.FruitData.UpgradePriceModifier *= 1.5
 	}else if(id == 4)//More Genetic
 	{
-		fruitSpawner.CooldownBase /= 1.5
-		fruitSpawner.Size /= 2
-		fruitSpawner.SellingPriceBase /= 1.5
+		fruitSpawner.FruitData.CooldownModifier /= 1.5
+		fruitSpawner.FruitData.Size /= 2
+		fruitSpawner.FruitData.SellingPriceModifier /= 1.5
 	}
 
 	fruitSpawner.UpdateFruitsStats()

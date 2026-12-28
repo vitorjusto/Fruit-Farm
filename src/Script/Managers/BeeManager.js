@@ -8,7 +8,7 @@ import { BeeBranchUpgradeBehaviorCollect } from '../Bees/Functions/BeeBranchUpgr
 import Vector2 from '../Shareds/ValueObjects/Vector2'
 export default class BeeManager
 {
-	BranchUpgrade = null
+	BeeData = new BeeData()
 
 	Cooldown = 0
 	MaxCooldown = 2
@@ -134,7 +134,10 @@ export default class BeeManager
 
 	Reset()
 	{
+		var coffeeExpireDate = this.BeeData.CoffeeExpireDate
 		this.BeeData = new BeeData()
+		this.BeeData.CoffeeExpireDate = coffeeExpireDate
+
 		this.BeeSwarm = new BeeSwarm(this.context, this.X, this.Y)
 		this.BeeProduction = new BeeProduction(this)
 		this.Cooldown = 0

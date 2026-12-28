@@ -2,32 +2,26 @@ import {ChangeFlowerBranchUpgrade, GetBranchUpgradeCollection} from '../../Branc
 import { gameManager } from '../../../App'
 import { EMissionType } from '../../Missions/Enums/EMissionType';
 import MissionAction from '../../Missions/Entities/MissionAction';
+import FlowerData from './FlowerData';
 export default class Flower
 {
 	MoneyPerSecond=0.5;
 	X;
 	Y;
-	BranchUpgradeId = 1
-	AvailableBranchUpgrade = null;
 
-	constructor(context, id, baseUpgradePrice, baseMoneyPerSeconds)
+	constructor(context, id, flowerName, baseUpgradePrice, baseMoneyPerSeconds)
 	{
 		this.context = context;
 		this.Id = id
-		this.FlowerName = "Daisy"
+		this.FlowerName = flowerName
 		this.Description = "Daisy, Daisy, give me your answer, dooo"
-		this.Level = 1
-		this.ButterflyCooldown = 0;
-		
+		this.FlowerData = new FlowerData(flowerName)
+
 		this.BaseUpgradePrice = baseUpgradePrice
-		this.UpgradePrice = this.BaseUpgradePrice * (1.11 ** this.Level)
-		
 		this.BaseMoneyPerSeconds = baseMoneyPerSeconds
-		this.MoneyPerSecond = this.BaseMoneyPerSeconds * this.Level
 
-		this.SellingPrice = this.BaseUpgradePrice * (0.6 ** this.Level)
-
-		this.ChangeImage(this.Level)
+		this.UpdateData()
+		this.ChangeImage(this.FlowerData.Level)
 
 		if(this.Id == 1)
 		{
@@ -44,8 +38,20 @@ export default class Flower
     	this.butterflyImage.onerror = (e) => {
     	  console.log(e)
     	};
+	}
 
-		this.ButterflyCooldown = 0;
+	LoadData(flowerData)
+	{
+		this.FlowerData = Object.assign(new FlowerData(), flowerData)
+		this.UpdateData()
+		this.ChangeImage(this.FlowerData.Level)
+	}
+
+	UpdateData()
+	{
+		this.SellingPrice = this.BaseUpgradePrice * (this.FlowerData.Level == 1? 0.6: 1.01 ** this.FlowerData.Level)
+		this.UpgradePrice = this.BaseUpgradePrice * (1.11 ** this.FlowerData.Level)
+		this.MoneyPerSecond = this.BaseMoneyPerSeconds * this.FlowerData.Level
 	}
 
 	ChangeImage(level)
@@ -100,21 +106,21 @@ export default class Flower
 		if(!this.ImageLoaded)
 			return;
 
-		var sx = Math.floor((this.BranchUpgradeId - 1)% 6) * 32
-		var sy = Math.floor((this.BranchUpgradeId - 1)/ 6) * 32
+		var sx = Math.floor((this.FlowerData.BranchUpgradeId - 1)% 6) * 32
+		var sy = Math.floor((this.FlowerData.BranchUpgradeId - 1)/ 6) * 32
 
     	this.context.drawImage(this.image, sx, sy, 32, 32, this.X, this.Y, 64, 64);
 
 		if(this.IsButterflyActive())
 		{
     		this.context.drawImage(this.butterflyImage, this.X + 22, this.Y + 16);
-			this.ButterflyCooldown -= deltaTime;
+			this.FlowerData.ButterflyCooldown -= deltaTime;
 		}
 	}
 	
 	GetNextMoneyPerSecond()
 	{
-		return this.BaseMoneyPerSeconds * (this.Level + 1)
+		return this.BaseMoneyPerSeconds * (this.FlowerData.Level + 1)
 	}
 
 	UpgradeFlower()
@@ -125,16 +131,14 @@ export default class Flower
 		gameManager.AddMoney(-this.UpgradePrice)
 		gameManager.StatisticsManager.GlobalStats.TotalFlowersUpgrades += 1
 		
-		this.Level += 1
-		this.SellingPrice = this.BaseUpgradePrice * (1.01 ** this.Level)
-		this.UpgradePrice = this.BaseUpgradePrice * (1.11 ** this.Level)
-		this.MoneyPerSecond = this.BaseMoneyPerSeconds * this.Level
+		this.FlowerData.Level += 1
+		this.UpdateData()
 
-		if(this.Level % 10 == 0)
-			this.ChangeImage(this.Level)
+		if(this.FlowerData.Level % 10 == 0)
+			this.ChangeImage(this.FlowerData.Level)
 
-		if(this.Level == 25)
-			this.AvailableBranchUpgrade = GetBranchUpgradeCollection(this.BranchUpgradeId)
+		if(this.FlowerData.Level == 25)
+			this.FlowerData.AvailableBranchUpgrade = GetBranchUpgradeCollection(this.FlowerData.BranchUpgradeId)
 	}
 
 	UpdateBranchUpgrade(id)
@@ -145,11 +149,11 @@ export default class Flower
 
 	ActivateButterfly()
 	{
-		this.ButterflyCooldown = 7200;//4 hours
+		this.FlowerData.ButterflyCooldown = 7200;//4 hours
 	}
 
 	IsButterflyActive()
 	{
-		return this.ButterflyCooldown > 0;
+		return this.FlowerData.ButterflyCooldown > 0;
 	}
 }

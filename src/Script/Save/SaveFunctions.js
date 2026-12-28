@@ -1,6 +1,9 @@
 import { gameManager } from "../../App"
 import { SaveData } from "../Save/SaveData";
 import BeeData from "../Bees/Entities/BeeData";
+import TreeData from "../Tree/Entities/TreeData";
+import PrestigeData from "../Prestige/Entities/PrestigeData";
+import FlowerManagerData from "../Flowers/Entities/FlowerManagerData";
 import { CollectBeeOfflineProduction } from "../Bees/Functions/BeeOfflineProduction";
 
 export function SaveGame()
@@ -45,14 +48,23 @@ function GetSaveData()
 	
 	saveData.AutoSave = gameManager.AutoSave
 	saveData.SaveInterval = gameManager.SaveInterval
+	saveData.Money = gameManager.money
 
 	//DogManager
 	saveData.DogData = gameManager.DogManager.DogData
 
 	saveData.BeeData = gameManager.BeeManager.BeeData
-	saveData.FlowerData = gameManager.flowerManager.GetFlowerData()
 
 	saveData.BirdData = gameManager.BirdManager.BirdData
+
+	saveData.TreeData = gameManager.treeManager.TreeData
+	saveData.PrestigeData = gameManager.PrestigeManager.PrestigeData
+	saveData.MissionData = gameManager.MissionManager.MissionData
+	saveData.StatisticsData = gameManager.StatisticsManager.GetData()
+
+	saveData.FruitsData = gameManager.fruitManager.GetFruitsData()
+	saveData.FlowersData = gameManager.flowerManager.GetFlowersData()
+	saveData.FlowerManagerData = gameManager.flowerManager.FlowerManagerData
 
 	saveData.ItemsData.BirdFoodCount = gameManager.ItemManager.BirdFoodCount
 	saveData.ItemsData.ButterflyCount = gameManager.ItemManager.ButterflyCount
@@ -76,6 +88,7 @@ function LoadData(saveData)
 {
 	gameManager.AutoSave = saveData.AutoSave
 	gameManager.SaveInterval = saveData.SaveInterval
+	gameManager.LoadMoney(saveData.Money)
 
 	//Dog Manager
 	gameManager.DogManager.DogData = saveData.DogData
@@ -84,11 +97,27 @@ function LoadData(saveData)
 	//Bee Manager
 	gameManager.BeeManager.BeeData = Object.assign(new BeeData(), saveData.BeeData)
 	gameManager.BeeManager.UpdateData()
-	CollectBeeOfflineProduction(saveData)
 
 	//Bird Manager
 	gameManager.BirdManager.BirdData = saveData.BirdData
 	gameManager.BirdManager.UpdateData()
+
+	//Tree Manager
+	gameManager.treeManager.TreeData = Object.assign(new TreeData(), saveData.TreeData)
+
+	//Prestige Manager
+	gameManager.PrestigeManager.PrestigeData = Object.assign(new PrestigeData(), saveData.PrestigeData)
+	gameManager.PrestigeManager.ApplySeasonTheme()
+
+	gameManager.MissionManager.LoadData(saveData.MissionData)
+	gameManager.StatisticsManager.LoadData(saveData.StatisticsData)
+
+	//Fruit Manager
+	gameManager.fruitManager.LoadFruits(saveData.FruitsData)
+
+	//Flower Manager
+	gameManager.flowerManager.FlowerManagerData = Object.assign(new FlowerManagerData(), saveData.FlowerManagerData)
+	gameManager.flowerManager.LoadFlowers(saveData.FlowersData)
 
 	gameManager.ItemManager.BirdFoodCount = saveData.ItemsData.BirdFoodCount
 	gameManager.ItemManager.ButterflyCount = saveData.ItemsData.ButterflyCount
@@ -104,4 +133,7 @@ function LoadData(saveData)
 	gameManager.seedManager.SetPinkSeed(saveData.SeedData.PinkSeed)
 	gameManager.seedManager.SetGoldSeed(saveData.SeedData.GoldSeed)
 	gameManager.seedManager.SetRareSeed(saveData.SeedData.RareSeed)
+
+	//Last one, because it depends on everything already loaded
+	CollectBeeOfflineProduction(saveData.SaveDate)
 }

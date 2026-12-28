@@ -26,11 +26,11 @@ export default class BackgroundManager
 
 	update()
 	{
-		if(gameManager.PrestigeManager.CurrentPeriod == EPeriod.Day)
+		if(gameManager.PrestigeManager.PrestigeData.CurrentPeriod == EPeriod.Day)
 			this.DrawDay()
-		else if(gameManager.PrestigeManager.CurrentPeriod == EPeriod.Afternoon)
+		else if(gameManager.PrestigeManager.PrestigeData.CurrentPeriod == EPeriod.Afternoon)
 			this.DrawAfternoon()
-		else if(gameManager.PrestigeManager.CurrentPeriod == EPeriod.Night)
+		else if(gameManager.PrestigeManager.PrestigeData.CurrentPeriod == EPeriod.Night)
 			this.DrawNight()
 
   	}

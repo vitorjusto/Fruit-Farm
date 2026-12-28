@@ -1,5 +1,15 @@
-
-export class FlowerData
+export default class FlowerData
 {
-	MoneyPerSeconds
+	FlowerName
+	Level = 1
+
+	BranchUpgradeId = 1
+	AvailableBranchUpgrade = null
+
+	ButterflyCooldown = 0//in Seconds
+
+	constructor(flowerName)
+	{
+		this.FlowerName = flowerName
+	}
 }

@@ -25,13 +25,13 @@ export default function PrestigeBaseContent({visible}) {
 
 	function OnUpdate()
 	{
-		setCurrentDiamonts(gameManager.PrestigeManager.Diamonts)
-		setFruitSell((gameManager.PrestigeManager.FruitsSellCount / gameManager.PrestigeManager.MaxFruitSellCount) * 100)
+		setCurrentDiamonts(gameManager.PrestigeManager.PrestigeData.Diamonts)
+		setFruitSell((gameManager.PrestigeManager.PrestigeData.FruitsSellCount / gameManager.PrestigeManager.MaxFruitSellCount) * 100)
 
-		setCurrentfruitValueDiamonts(gameManager.PrestigeManager.fruitValueDiamonts)
-		setCurrentFlowerValueDiamonts(gameManager.PrestigeManager.flowerValueDiamonts)
-		setCurrentBeesDiamonts(gameManager.PrestigeManager.beesDiamonts)
-		setCurrentTreeSpawnTimerDiamonts(gameManager.PrestigeManager.treeSpawnTimerDiamonts)
+		setCurrentfruitValueDiamonts(gameManager.PrestigeManager.PrestigeData.fruitValueDiamonts)
+		setCurrentFlowerValueDiamonts(gameManager.PrestigeManager.PrestigeData.flowerValueDiamonts)
+		setCurrentBeesDiamonts(gameManager.PrestigeManager.PrestigeData.beesDiamonts)
+		setCurrentTreeSpawnTimerDiamonts(gameManager.PrestigeManager.PrestigeData.treeSpawnTimerDiamonts)
 	}
 
 	useEffect(() => {
@@ -50,7 +50,7 @@ export default function PrestigeBaseContent({visible}) {
 		if(maxValue == 0)
 		{
 			
-			setfruitValueDiamonts(gameManager.PrestigeManager.Diamonts)
+			setfruitValueDiamonts(gameManager.PrestigeManager.PrestigeData.Diamonts)
 			setFlowerValueDiamonts(0)
 			setBeesDiamonts(0)
 			setTreeSpawnTimerDiamonts(0)
@@ -58,12 +58,12 @@ export default function PrestigeBaseContent({visible}) {
 			return;
 		}
 
-		var fruitValueDiamontsResult = parseInt((pFruitValue / maxValue) * gameManager.PrestigeManager.Diamonts)
-		var flowerValueDiamontsResult = parseInt((pFlowerValue / maxValue) * gameManager.PrestigeManager.Diamonts)
-		var beesDiamontsResult = parseInt((pBees / maxValue) * gameManager.PrestigeManager.Diamonts)
-		var treeSpawnTimerDiamontsResult = parseInt((pTreeSpawnTimer / maxValue) * gameManager.PrestigeManager.Diamonts)
+		var fruitValueDiamontsResult = parseInt((pFruitValue / maxValue) * gameManager.PrestigeManager.PrestigeData.Diamonts)
+		var flowerValueDiamontsResult = parseInt((pFlowerValue / maxValue) * gameManager.PrestigeManager.PrestigeData.Diamonts)
+		var beesDiamontsResult = parseInt((pBees / maxValue) * gameManager.PrestigeManager.PrestigeData.Diamonts)
+		var treeSpawnTimerDiamontsResult = parseInt((pTreeSpawnTimer / maxValue) * gameManager.PrestigeManager.PrestigeData.Diamonts)
 
-		fruitValueDiamontsResult += gameManager.PrestigeManager.Diamonts - (fruitValueDiamontsResult + flowerValueDiamontsResult + beesDiamontsResult + treeSpawnTimerDiamontsResult)
+		fruitValueDiamontsResult += gameManager.PrestigeManager.PrestigeData.Diamonts - (fruitValueDiamontsResult + flowerValueDiamontsResult + beesDiamontsResult + treeSpawnTimerDiamontsResult)
 
 		setfruitValueDiamonts(fruitValueDiamontsResult)
 		setFlowerValueDiamonts(flowerValueDiamontsResult)

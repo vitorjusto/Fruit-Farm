@@ -3,8 +3,8 @@ import BranchUpgrade from '../Entities/BranchUpgrade'
 
 export function ChangeFlowerBranchUpgrade(flower, id)
 {
-	flower.BranchUpgradeId = id
-	flower.AvailableBranchUpgrade = null;
+	flower.FlowerData.BranchUpgradeId = id
+	flower.FlowerData.AvailableBranchUpgrade = null;
 
 	// if(id == 2)//More BIG
 	// {

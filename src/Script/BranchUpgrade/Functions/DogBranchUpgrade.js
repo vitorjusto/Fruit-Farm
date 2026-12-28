@@ -42,7 +42,7 @@ export function ChangeDogBranchUpgrade(dogManager, id)
 
 	if(id == 12)//More Helpful
 	{
-		gameManager.flowerManager.MaxFlowers += 2
+		gameManager.flowerManager.FlowerManagerData.MaxFlowers += 2
 	}else if(id == 13)//More Helpful
 	{
 		gameManager.BeeManager.BeeData.CooldownModifier *= 1.5

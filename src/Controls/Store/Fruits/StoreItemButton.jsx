@@ -18,8 +18,8 @@ export default function StoreItemButton(props) {
 	{
 		let fruitSpawner = gameManager.fruitManager.FruitsSpawners.find((value, index) => value.FruitId == props.fruitId)
 
-		setSX(Math.floor((fruitSpawner.BranchUpgradeId - 1)% 6) * -32)
-		setSY(Math.floor((fruitSpawner.BranchUpgradeId - 1)/ 6) * -32)
+		setSX(Math.floor((fruitSpawner.FruitData.BranchUpgradeId - 1)% 6) * -32)
+		setSY(Math.floor((fruitSpawner.FruitData.BranchUpgradeId - 1)/ 6) * -32)
 	}
 	
 	function GetBackgroundColor()

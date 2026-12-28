@@ -4,7 +4,7 @@ import MissionAction from "../../Missions/Entities/MissionAction"
 import { EMissionType } from "../../Missions/Enums/EMissionType"
 import Swal from 'sweetalert2'
 
-export function CollectBeeOfflineProduction(saveData)
+export function CollectBeeOfflineProduction(saveDate)
 {
 	const beeData = gameManager.BeeManager.BeeData
 
@@ -12,14 +12,14 @@ export function CollectBeeOfflineProduction(saveData)
 		return
 
 	// Protege contra data no futuro (relógio alterado)
-	const outSeconds = Math.max(0, (Date.now() - new Date(saveData.SaveDate).getTime()) / 1000)
+	const outSeconds = Math.max(0, (Date.now() - new Date(saveDate).getTime()) / 1000)
 
 	const flowerSeconds = Math.min(outSeconds, beeData.FlowerCollectingTime * 3600)
 	const fruitSeconds = Math.min(outSeconds, beeData.FruitCollectingTime * 3600)
 
 	const fruits = Math.floor(beeData.FruitsPerSecond * fruitSeconds)
 	const fruitsMoney = beeData.FruitsMoneyPerSecond * fruitSeconds
-	const flowersMoney = saveData.FlowerData.MoneyPerSeconds * flowerSeconds * beeData.FlowerCollectingBonus
+	const flowersMoney = gameManager.flowerManager.GetTotalMoneyPerSecond() * flowerSeconds * beeData.FlowerCollectingBonus
 	const money = fruitsMoney + flowersMoney
 
 	gameManager.AddMoney(money)

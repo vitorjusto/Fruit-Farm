@@ -1,9 +1,9 @@
 import { gameManager } from '../../../App'
 import { useState } from 'react'
 import Fruit from './Fruit'
+import FruitData from './FruitData'
 import Vector2 from '../../Shareds/ValueObjects/Vector2'
 import {ChangeFruitBranchUpgrade, GetBranchUpgradeCollection} from '../../BranchUpgrade/Functions/FruitBranchUpgrade'
-import {GetNextFruit} from '../Factories/FruitFactory'
 import MissionAction from '../../Missions/Entities/MissionAction'
 import { EMissionType } from '../../Missions/Enums/EMissionType'
 import { EPeriod, ESeason } from '../Enums/FruitsEnums'
@@ -22,14 +22,10 @@ export default class FruitSpawner
 	TreeSize = new Vector2(800, 300)
 
 	FruitName = ''
-	Level = 1
 	Description = ''
 	SellingPrice = 2
 	UpgradePrice = 10
-	AvailableBranchUpgrade = null;
 	FruitId = 0
-	BranchUpgradeId = 1
-	Size = 1
 	
 	Period = -1
 	Season = -1
@@ -42,25 +38,27 @@ export default class FruitSpawner
 		this.canvas = canvas
 
 		this.FruitName = fruitName
-		this.Level = level
+		this.FruitData = new FruitData(fruitId, level)
 
 		this.CooldownBase = cooldownBase
-		this.MaxSpawnCooldown = this.CooldownBase * (0.98 ** this.Level)
-		this.SpawnCooldown = this.MaxSpawnCooldown;
 		this.Description = description
 		this.SellingPriceBase = sellingPriceBase
-		this.SellingPrice = this.SellingPriceBase * this.Level
 		this.FruitId = fruitId
 		this.UpgradePriceBase = upgradePriceBase
 
-		this.UpgradePrice = this.UpgradePriceBase * (1.1 ** this.Level)
+		this.UpdateFruitsStats()
+		this.SpawnCooldown = this.MaxSpawnCooldown
 
 		this.Period = period
 		this.Season = season
 
-		this.FertilizerCooldown = 0;
-		this.HoneyCooldown = 0;
 		this.FruitsHarvestedBuffer = []
+	}
+
+	LoadData(fruitData)
+	{
+		this.FruitData = Object.assign(new FruitData(), fruitData)
+		this.UpdateFruitsStats()
 	}
 
 	GetSpawnTimer()
@@ -69,15 +67,15 @@ export default class FruitSpawner
 		if(this.IsRegularFruit())//No good condition
 		return result
 
-		if(this.Period != -1 && this.Period != gameManager.PrestigeManager.CurrentPeriod )//bad period
+		if(this.Period != -1 && this.Period != gameManager.PrestigeManager.PrestigeData.CurrentPeriod )//bad period
 			result *= 4
-		if(this.Season != -1 && this.Season != gameManager.PrestigeManager.CurrentSeason )//bad season
+		if(this.Season != -1 && this.Season != gameManager.PrestigeManager.PrestigeData.CurrentSeason )//bad season
 			result *= 4
 
-		if(this.Period == gameManager.PrestigeManager.CurrentPeriod && this.Season == gameManager.PrestigeManager.CurrentSeason)//Double good condition
+		if(this.Period == gameManager.PrestigeManager.PrestigeData.CurrentPeriod && this.Season == gameManager.PrestigeManager.PrestigeData.CurrentSeason)//Double good condition
 			result /= 2
 
-		return gameManager.treeManager.NerfSeasonalFruits? result * 3: result;
+		return gameManager.treeManager.TreeData.NerfSeasonalFruits? result * 3: result;
 	}
 
 	IsRegularFruit()
@@ -87,18 +85,18 @@ export default class FruitSpawner
 
 	Update(deltaTime)
 	{
-		if(this.Level == 0)
+		if(this.FruitData.Level == 0)
 			return;
 
 		this.FruitsHarvestedBuffer = []
 
-		this.SpawnCooldown -= deltaTime * (this.FertilizerCooldown > 0? 3: 1);
+		this.SpawnCooldown -= deltaTime * (this.FruitData.FertilizerCooldown > 0? 3: 1);
 
 		if(this.SpawnCooldown <= 0)
 		{
 			this.SpawnCooldown += this.GetSpawnTimer();
 
-			if((gameManager.treeManager.Size / this.Size) > this.FruitsSpawned.length)
+			if((gameManager.treeManager.TreeData.Size / this.FruitData.Size) > this.FruitsSpawned.length)
 				this.FruitsSpawned.push(new Fruit(this.context, 
 										  this.MinSpawnPosition.X + (Math.random() * this.TreeSize.X), 
 										  this.MinSpawnPosition.Y + (Math.random() * this.TreeSize.Y),
@@ -106,25 +104,25 @@ export default class FruitSpawner
 		}
 
 		this.FruitsSpawned.forEach(element => {
-			element.DrawFruit(this.BranchUpgradeId)
+			element.DrawFruit(this.FruitData.BranchUpgradeId)
 		});
 
 		if(this.IsFertilizerActive())
-			this.FertilizerCooldown -= deltaTime;
+			this.FruitData.FertilizerCooldown -= deltaTime;
 
 		if(this.IsHoneyActive())
-			this.HoneyCooldown -= deltaTime;
+			this.FruitData.HoneyCooldown -= deltaTime;
 	}
 
 	GetSellingPrice()
 	{
-		var fruitPrice = this.SellingPrice * gameManager.PrestigeManager.GetFruitValuePrestigeModifier() * gameManager.treeManager.SellingPriceModifier  * (this.HoneyCooldown > 0? 3: 1);
+		var fruitPrice = this.SellingPrice * gameManager.PrestigeManager.GetFruitValuePrestigeModifier() * gameManager.treeManager.TreeData.SellingPriceModifier  * (this.FruitData.HoneyCooldown > 0? 3: 1);
 		return SellingPriceBranchUpgradeModifier(fruitPrice)
 	}
 
 	GetUpgradePrice()
 	{
-		return this.UpgradePrice * gameManager.treeManager.UpgradePriceModifier
+		return this.UpgradePrice * gameManager.treeManager.TreeData.UpgradePriceModifier
 	}
 
 	HarvestFruits()
@@ -137,7 +135,7 @@ export default class FruitSpawner
 		gameManager.MissionManager.MissionAction(new MissionAction(EMissionType.CollectEspecificFruit, this.FruitId, this.FruitsSpawned.length))
 
 		gameManager.StatisticsManager.GlobalStats.FruitSold(total, this.FruitsSpawned.length)
-		gameManager.StatisticsManager.FruitsStats.AddFruitCollected(this.FruitName, this.BranchUpgradeId, total, this.FruitsSpawned.length)
+		gameManager.StatisticsManager.FruitsStats.AddFruitCollected(this.FruitName, this.FruitData.BranchUpgradeId, total, this.FruitsSpawned.length)
 
 		this.FruitsSpawned.forEach(fruit => gameManager.RewardPopupManager.ShowMoney(fruit.X, fruit.Y, sellingPrice))
 
@@ -166,7 +164,7 @@ export default class FruitSpawner
 
 		gameManager.StatisticsManager.GlobalStats.FruitsCollectedByBees += 1
 		gameManager.StatisticsManager.GlobalStats.FruitSold(sellingPrice, 1)
-		gameManager.StatisticsManager.FruitsStats.AddFruitCollected(this.FruitName, this.BranchUpgradeId, sellingPrice, 1)
+		gameManager.StatisticsManager.FruitsStats.AddFruitCollected(this.FruitName, this.FruitData.BranchUpgradeId, sellingPrice, 1)
 
 		this.FruitsSpawned = this.FruitsSpawned.filter(x => x != fruit)
 		gameManager.AddMoney(sellingPrice)
@@ -187,31 +185,31 @@ export default class FruitSpawner
 
 		gameManager.StatisticsManager.GlobalStats.TotalFruitsUpgrades += 1
 
-		this.Level += 1
+		this.FruitData.Level += 1
 		this.UpdateFruitsStats()
 		
-		if(this.Level == 10)
-			gameManager.fruitManager.FruitsSpawners.push(GetNextFruit(this.FruitId, this.context, this.canvas))
+		if(this.FruitData.Level == 10)
+			gameManager.fruitManager.UnlockFruit(this.FruitId + 1)
 
-		if(this.Level == 25)
-			this.AvailableBranchUpgrade = GetBranchUpgradeCollection(this.BranchUpgradeId)
+		if(this.FruitData.Level == 25)
+			this.FruitData.AvailableBranchUpgrade = GetBranchUpgradeCollection(this.FruitData.BranchUpgradeId)
 	}
 
 	UpdateFruitsStats()
 	{
-		this.UpgradePrice = this.UpgradePriceBase * (1.1 ** this.Level)
-		this.SellingPrice = this.SellingPriceBase * this.Level
-		this.MaxSpawnCooldown = this.CooldownBase * (0.98 ** this.Level)
+		this.UpgradePrice = this.UpgradePriceBase * this.FruitData.UpgradePriceModifier * (1.1 ** this.FruitData.Level)
+		this.SellingPrice = this.SellingPriceBase * this.FruitData.SellingPriceModifier * this.FruitData.Level
+		this.MaxSpawnCooldown = this.CooldownBase * this.FruitData.CooldownModifier * (0.98 ** this.FruitData.Level)
 	}
 
 	GetNextSpawnCooldown()
 	{
-		return this.CooldownBase * (0.98 ** (this.Level+ 1))
+		return this.CooldownBase * this.FruitData.CooldownModifier * (0.98 ** (this.FruitData.Level+ 1))
 	}
 
 	GetNextSellingPrice()
 	{
-		var fruitPrice = (this.SellingPriceBase * (this.Level+ 1)) * gameManager.treeManager.SellingPriceModifier
+		var fruitPrice = (this.SellingPriceBase * this.FruitData.SellingPriceModifier * (this.FruitData.Level+ 1)) * gameManager.treeManager.TreeData.SellingPriceModifier
 		
 		return SellingPriceBranchUpgradeModifier(fruitPrice)
 	}
@@ -225,21 +223,21 @@ export default class FruitSpawner
 
 	ActivateFertilizer()
 	{
-		this.FertilizerCooldown = 14400//4 hours
+		this.FruitData.FertilizerCooldown = 14400//4 hours
 	}
 
 	IsFertilizerActive()
 	{
-		return this.FertilizerCooldown > 0;
+		return this.FruitData.FertilizerCooldown > 0;
 	}
 
 	ActivateHoney()
 	{
-		this.HoneyCooldown = 10800;//3 hours
+		this.FruitData.HoneyCooldown = 10800;//3 hours
 	}
 
 	IsHoneyActive()
 	{
-		return this.HoneyCooldown > 0;
+		return this.FruitData.HoneyCooldown > 0;
 	}
 }

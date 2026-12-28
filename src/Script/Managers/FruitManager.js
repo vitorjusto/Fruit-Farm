@@ -1,6 +1,6 @@
 import FruitSpawner from '../Fruits/Entites/FruitSpawner'
 import { gameManager } from '../../App';
-import { GetAllSeasonalFruit } from '../Fruits/Factories/FruitFactory';
+import { GetAllSeasonalFruit, GetNextFruit } from '../Fruits/Factories/FruitFactory';
 import { EFruit, EPeriod, ESeason } from '../Fruits/Enums/FruitsEnums';
 
 export default class FruitManager
@@ -33,6 +33,33 @@ export default class FruitManager
 		this.FruitsSpawners.forEach(element => {
 			element.Update(deltaTime)
 		});
+	}
+
+	// * Seasonal fruits and the last regular fruit don't unlock another one
+	UnlockFruit(fruitId)
+	{
+		const fruitSpawner = GetNextFruit(fruitId - 1, this.context, this.canvas)
+
+		if(fruitSpawner)
+			this.FruitsSpawners.push(fruitSpawner)
+
+		return fruitSpawner
+	}
+
+	GetFruitsData()
+	{
+		return this.FruitsSpawners.map(spawner => spawner.FruitData)
+	}
+
+	LoadFruits(fruitsData = [])
+	{
+		for (const fruitData of fruitsData) 
+		{
+			const fruitSpawner = this.FruitsSpawners.find(spawner => spawner.FruitId == fruitData.FruitId) ?? this.UnlockFruit(fruitData.FruitId)
+
+			if(fruitSpawner)
+				fruitSpawner.LoadData(fruitData)
+		}
 	}
 
 	GetFullestSpawner()

@@ -1,84 +1,67 @@
 import { gameManager } from "../../App";
-import { EPeriod, ESeason } from "../Fruits/Enums/FruitsEnums";
+import { ESeason } from "../Fruits/Enums/FruitsEnums";
+import PrestigeData from "../Prestige/Entities/PrestigeData";
 
 export default class PrestigeManager
 {
-	CurrentSeason;
-	CurrentPeriod;
-
-	Diamonts = 100;
-	FruitsSellCount = 0;
+	PrestigeData = new PrestigeData()
 	MaxFruitSellCount = 100;
 	SetUpdateAction = () => {}
 
-	
-	fruitValueDiamonts = 0
-	flowerValueDiamonts = 0
-	beesDiamonts = 0
-	treeSpawnTimerDiamonts = 0
-
 	GetFruitValuePrestigeModifier()
 	{
-		return 1 + this.fruitValueDiamonts
+		return 1 + this.PrestigeData.fruitValueDiamonts
 	}
 
 	GetflowerValuePrestigeModifier()
 	{
-		return 1 + this.flowerValueDiamonts
+		return 1 + this.PrestigeData.flowerValueDiamonts
 	}
 
 	GetBeesPrestigeModifier()
 	{
-		return 1 + this.beesDiamonts
+		return 1 + this.PrestigeData.beesDiamonts
 	}
 
 	GetTreeSpawnTimerPrestigeModifier()
 	{
-		return 1 + this.treeSpawnTimerDiamonts
-	}
-
-	constructor()
-	{
-		this.CurrentSeason = ESeason.Summer
-		this.CurrentPeriod = EPeriod.Day
-
-  		// document.documentElement.setAttribute('data-theme', "Summer")
+		return 1 + this.PrestigeData.treeSpawnTimerDiamonts
 	}
 
 	AddFruitSellCount(amount)
 	{
-		this.FruitsSellCount+= amount;
+		this.PrestigeData.FruitsSellCount+= amount;
 
-		while(this.FruitsSellCount >= this.MaxFruitSellCount)
+		while(this.PrestigeData.FruitsSellCount >= this.MaxFruitSellCount)
 		{
-			this.FruitsSellCount -= this.MaxFruitSellCount;
-			this.Diamonts++;
+			this.PrestigeData.FruitsSellCount -= this.MaxFruitSellCount;
+			this.PrestigeData.Diamonts++;
 		}
 
-		// console.log("FruitsSellCount: " + this.FruitsSellCount + " Diamonts: " + this.Diamonts)
+		// console.log("FruitsSellCount: " + this.PrestigeData.FruitsSellCount + " Diamonts: " + this.PrestigeData.Diamonts)
 		this.SetUpdateAction()
 	}
 
 	ResetGame(FruitValue, FlowerValue, Bees, TreeSpawnTimer)
 	{
-		this.CurrentSeason += 1
+		this.PrestigeData.CurrentSeason += 1
 		
-		if(this.CurrentSeason > 3)
-			this.CurrentSeason = 0;
+		if(this.PrestigeData.CurrentSeason > 3)
+			this.PrestigeData.CurrentSeason = 0;
 		
-		this.CurrentPeriod += 1;
+		this.PrestigeData.CurrentPeriod += 1;
 
-		if(this.CurrentPeriod > 2)
-			this.CurrentPeriod = 0;
+		if(this.PrestigeData.CurrentPeriod > 2)
+			this.PrestigeData.CurrentPeriod = 0;
 
-		this.fruitValueDiamonts = FruitValue
-		this.flowerValueDiamonts = FlowerValue
-		this.beesDiamonts = Bees
-		this.treeSpawnTimerDiamonts = TreeSpawnTimer
+		this.PrestigeData.fruitValueDiamonts = FruitValue
+		this.PrestigeData.flowerValueDiamonts = FlowerValue
+		this.PrestigeData.beesDiamonts = Bees
+		this.PrestigeData.treeSpawnTimerDiamonts = TreeSpawnTimer
 
 		gameManager.StatisticsManager.GlobalStats.PrestigeMade += 1
 
-		console.log(this.fruitValueDiamonts)
+		console.log(this.PrestigeData.fruitValueDiamonts)
 
 		gameManager.fruitManager.Reset()
 		gameManager.flowerManager.Reset()
@@ -89,13 +72,18 @@ export default class PrestigeManager
 
 		gameManager.Reset()
 
-		if(this.CurrentSeason == ESeason.Summer)
+		this.ApplySeasonTheme()
+	}
+
+	ApplySeasonTheme()
+	{
+		if(this.PrestigeData.CurrentSeason == ESeason.Summer)
   			document.documentElement.setAttribute('data-theme', "Summer")
-		else if(this.CurrentSeason == ESeason.Fall)
+		else if(this.PrestigeData.CurrentSeason == ESeason.Fall)
   			document.documentElement.setAttribute('data-theme', "Fall")
-		else if(this.CurrentSeason == ESeason.Winter)
+		else if(this.PrestigeData.CurrentSeason == ESeason.Winter)
   			document.documentElement.setAttribute('data-theme', "Winter")
-		else if(this.CurrentSeason == ESeason.Spring)
+		else if(this.PrestigeData.CurrentSeason == ESeason.Spring)
   			document.documentElement.setAttribute('data-theme', "Spring")
 	}
 }

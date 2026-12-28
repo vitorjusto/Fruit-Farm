@@ -28,7 +28,7 @@ export default function FruitsStoreContainer()
 	function onClick(fruitSpawner, fruitStatesDTO)
 	{
 		setSelectedText(fruitSpawner.FruitName)
-		setSelectedLevel(fruitSpawner.Level)
+		setSelectedLevel(fruitSpawner.FruitData.Level)
 		setDescription(fruitSpawner.Description)
 
 		setSelectedSellingPrice(ConvertMoneyNumber(fruitSpawner.GetSellingPrice()))
@@ -36,7 +36,7 @@ export default function FruitsStoreContainer()
 		setSelectedUpgradePrice(ConvertMoneyNumber(fruitSpawner.GetUpgradePrice()))
 
 		setSelectedFruitId(fruitSpawner.FruitId)
-		setSelectedAvaliableBranchUpgrade(fruitSpawner.AvailableBranchUpgrade)
+		setSelectedAvaliableBranchUpgrade(fruitSpawner.FruitData.AvailableBranchUpgrade)
 
 		setNextSelectedSpawnTimer(fruitSpawner.GetNextSpawnCooldown())
 		setNextSelectedUpgradePrice(fruitSpawner.GetNextSellingPrice())

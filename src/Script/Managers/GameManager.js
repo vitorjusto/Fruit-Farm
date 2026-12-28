@@ -122,6 +122,12 @@ export default class GameManager
 
 	}
 
+	LoadMoney(money = this.money)//Saves made before the money was saved keep the initial value
+	{
+		this.money = money
+		this.setMoney(ConvertMoneyNumber(this.money))
+	}
+
 	Reset()
 	{
 		this.money = 0

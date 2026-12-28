@@ -52,13 +52,13 @@ export default function FlowersStoreBaseContainer()
 		
 		setSelectedFlowerId(flowerId)
 		setSelectedFlowerName(flower.FlowerName)
-		setSelectedLevel(flower.Level)
+		setSelectedLevel(flower.FlowerData.Level)
 		setSelectedDescription(flower.Description)
 		setSelectedMoneyPerSecond(ConvertMoneyNumber(flower.GetMoneyPerSecond()))
 		setNextMoneyPerSecond(ConvertMoneyNumber(flower.GetNextMoneyPerSecond()))
 		setSelectedSellingPrice(ConvertMoneyNumber(flower.SellingPrice))
 		setSelectedUpgradePrice(ConvertMoneyNumber(flower.UpgradePrice))
-		setAvaliableBranchUpgrade(flower.AvailableBranchUpgrade)
+		setAvaliableBranchUpgrade(flower.FlowerData.AvailableBranchUpgrade)
 		
 		setNewFlowerVisible(false)
 		setupgradeFlowerVisible(true)
@@ -150,7 +150,7 @@ export default function FlowersStoreBaseContainer()
 
 	function UpdateNewFlowerButton()
 	{
-		if(gameManager.flowerManager.Flowers.length == gameManager.flowerManager.MaxFlowers)
+		if(gameManager.flowerManager.Flowers.length == gameManager.flowerManager.FlowerManagerData.MaxFlowers)
 		{
 			setNewFlowerButton(<></>)
 		}else
