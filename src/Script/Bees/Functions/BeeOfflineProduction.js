@@ -1,8 +1,8 @@
 import { gameManager } from "../../../App"
 import { ConvertIntegerNumber, ConvertMoneyNumber } from "../../Shareds/Functions/NumberConverter"
+import MissionAction from "../../Missions/Entities/MissionAction"
+import { EMissionType } from "../../Missions/Enums/EMissionType"
 import Swal from 'sweetalert2'
-
-const MIN_SECONDS_TO_NOTIFY = 60
 
 export function CollectBeeOfflineProduction(saveData)
 {
@@ -26,7 +26,12 @@ export function CollectBeeOfflineProduction(saveData)
 	gameManager.StatisticsManager.GlobalStats.MoneyCollectedByBees += money
 	gameManager.StatisticsManager.GlobalStats.FruitsCollectedByBees += fruits
 
-	if(outSeconds >= MIN_SECONDS_TO_NOTIFY && money > 0)
+	gameManager.PrestigeManager.AddFruitSellCount(fruits)
+	gameManager.MissionManager.MissionAction(new MissionAction(EMissionType.CollectFruit, 0, fruits))
+	gameManager.MissionManager.MissionAction(new MissionAction(EMissionType.FruitCollectedByBees, 0, fruits))
+	gameManager.MissionManager.MissionAction(new MissionAction(EMissionType.MoneyCollectedByFlower, 0, flowersMoney))
+
+	if(fruits > 0 || money >= 1)
 		ShowOfflineProduction(money, fruits)
 }
 
