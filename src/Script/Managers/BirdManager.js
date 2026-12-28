@@ -65,7 +65,7 @@ export default class BirdManager
 			return;
 
 		gameManager.StatisticsManager.GlobalStats.TotalBirdsUpgrades += 1
-		gameManager.setMoney(gameManager.money - this.UpgradePrice)
+		gameManager.AddMoney(-this.UpgradePrice)
 
 		this.BirdData.Level += 1
 		this.UpdateData()

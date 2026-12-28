@@ -45,7 +45,7 @@ export function ChangeDogBranchUpgrade(dogManager, id)
 		gameManager.flowerManager.MaxFlowers += 2
 	}else if(id == 13)//More Helpful
 	{
-		gameManager.BeeManager.CooldownModifier *= 1.5
+		BeeManager.BeeData.CooldownModifier *= 1.5
 	}
 
 	dogManager.UpdateData()
@@ -55,7 +55,7 @@ export function ChangeDogBranchUpgrade(dogManager, id)
 function ValidateLevelBranch(dogManager)
 {
 		
-	if(dogManager.DogData.BranchUpgradeId < 4 && dogManager.DogData.Level >= 50)
+	if(dogManager.DogData.BranchUpgradeId <= 4 && dogManager.DogData.Level >= 50)
 		dogManager.DogData.BranchUpgrade = GetBranchUpgradeCollection(dogManager.DogData.BranchUpgradeId)
 }
 

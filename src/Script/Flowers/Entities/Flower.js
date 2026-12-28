@@ -122,7 +122,7 @@ export default class Flower
 		if(gameManager.money < this.UpgradePrice)
 			return;
 
-		gameManager.setMoney(gameManager.money - this.UpgradePrice)
+		gameManager.AddMoney(-this.UpgradePrice)
 		gameManager.StatisticsManager.GlobalStats.TotalFlowersUpgrades += 1
 		
 		this.Level += 1

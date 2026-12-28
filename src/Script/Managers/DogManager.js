@@ -109,11 +109,11 @@ export default class DogManager
 		
 		this.ClickAmount -= 1
 		
-		// if(this.ClickAmount == 0)
-		// {
+		if(this.ClickAmount == 0)
+		{
 			this.Cooldown = 0
 			this.ClickAmount = this.MaxClickAmount
-		// }
+		}
 
 		var clickValue = this.ClickValue * (this.DogToy.IsDogToyActivated()?this.DogData.DogToyClickMoneyModifier:1);
 

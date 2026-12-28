@@ -52,7 +52,8 @@ export default class FlowerManager
 	SellFlower(flowerId)
 	{
 		var sellingFlower = this.Flowers.find((x) => x.Id == flowerId);
-		gameManager.setMoney(gameManager.money + sellingFlower.SellingPrice)
+
+		gameManager.AddMoney(sellingFlower.SellingPrice)
 		
 		gameManager.StatisticsManager.GlobalStats.FlowersSold += 1
 		var newId = 1

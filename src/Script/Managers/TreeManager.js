@@ -75,7 +75,8 @@ export default class TreeManager
 			return;
 
 		gameManager.StatisticsManager.GlobalStats.TotalTreeUpgrades += 1
-		gameManager.setMoney(gameManager.money - this.UpgradePrice)
+		
+		gameManager.AddMoney(-this.UpgradePrice)
 
 		this.UpgradePrice += 1
 		this.Size += 1

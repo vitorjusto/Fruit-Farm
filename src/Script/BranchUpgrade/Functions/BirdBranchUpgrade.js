@@ -101,7 +101,7 @@ export function ChangeBirdBranchUpgrade(birdManager, id)
 function ValidateLevelBranch(birdManager)
 {
 	
-	if(birdManager.BirdData.BranchUpgradeId < 4 && birdManager.BirdData.Level >= 50)
+	if(birdManager.BirdData.BranchUpgradeId <= 4 && birdManager.BirdData.Level >= 50)
 		birdManager.BirdData.BranchUpgrade = GetBranchUpgradeCollection(birdManager.BirdData.BranchUpgradeId)
 }
 

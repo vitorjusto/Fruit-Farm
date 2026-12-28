@@ -1,5 +1,6 @@
 import { gameManager } from "../../App"
 import { SaveData } from "../Save/SaveData";
+import BeeData from "../Bees/Entities/BeeData";
 
 export function SaveGame()
 {
@@ -80,7 +81,7 @@ function LoadData(saveData)
 	gameManager.DogManager.UpdateData()
 	
 	//Bee Manager
-	gameManager.BeeManager.BeeData = saveData.BeeData
+	gameManager.BeeManager.BeeData = Object.assign(new BeeData(), saveData.BeeData)
 	gameManager.BeeManager.UpdateData()
 	CalculateMoneyGotWhenOut(saveData)
 
@@ -106,6 +107,9 @@ function LoadData(saveData)
 
 function CalculateMoneyGotWhenOut(saveData)
 {
+	if(saveData.BeeData.Level == 0)
+		return
+
 	// dataDoUltimoSave pode ser um Date ou um timestamp em ms
 	const lastSave = new Date(saveData.SaveDate).getTime();
 
@@ -117,5 +121,8 @@ function CalculateMoneyGotWhenOut(saveData)
 	const maxSeconds = saveData.BeeData.FlowerCollectingTime * 3600;
 	const totalSeconds = Math.min(outSeconds, maxSeconds);
 
-	console.log("Money Get: " + saveData.FlowerData.MoneyPerSeconds * totalSeconds * saveData.BeeData.FlowerCollectingBonus)
+	const moneyCollected = saveData.FlowerData.MoneyPerSeconds * totalSeconds * saveData.BeeData.FlowerCollectingBonus
+
+	gameManager.AddMoney(moneyCollected)
+	gameManager.StatisticsManager.GlobalStats.MoneyCollectedByBees += moneyCollected
 }

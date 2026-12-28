@@ -2,6 +2,7 @@ import { gameManager } from '../../App'
 import { GetBranchUpgradeCollection } from '../../Script/BranchUpgrade/Functions/BeeBranchUpgrade'
 import BeeCoffee from '../Bees/Entities/BeeCoffee'
 import BeeData from '../Bees/Entities/BeeData'
+import { BeeBranchUpgradeBehaviorCollect } from '../Bees/Functions/BeeBranchUpgradeBehavior'
 export default class BeeManager
 {
 	BranchUpgrade = null
@@ -16,7 +17,6 @@ export default class BeeManager
 
 		this.BeeCoffee = new BeeCoffee(this)
 
-		this.BeeData = new BeeData()
 		this.Reset()
 
 		this.image = new Image()
@@ -55,6 +55,7 @@ export default class BeeManager
 		{
 			this.Cooldown = 0
 			this.CollectFruit()
+			BeeBranchUpgradeBehaviorCollect(this)
 		}
 	}
 
@@ -63,7 +64,7 @@ export default class BeeManager
 		for (let i = 0; i < gameManager.PrestigeManager.GetBeesPrestigeModifier() * this.BeeData.BeesAmount; i++)
 		{
 			gameManager.StatisticsManager.GlobalStats.FruitsCollectedByBees += 1
-			gameManager.fruitManager.FruitsSpawners.toSorted(function(x, y) {return x.FruitsSpawned.length - y.FruitsSpawned.length }).toReversed()[0].CollectFruit()
+			gameManager.fruitManager.FruitsSpawners.toSorted(function(x, y) {return x.FruitsSpawned.length - y.FruitsSpawned.length }).toReversed()[0].CollectFruit(this.BeeData.FruitPriceModifier)
 		}
 	}
 
@@ -73,7 +74,7 @@ export default class BeeManager
 			return
 
 		gameManager.StatisticsManager.GlobalStats.TotalBeesUpgrades += 1
-		gameManager.setMoney(gameManager.money - this.UpgradePrice)
+		gameManager.AddMoney(-this.UpgradePrice)
 
 		this.BeeData.Level += 1
 		this.UpdateData()
@@ -86,18 +87,14 @@ export default class BeeManager
 
 	UpdateData()
 	{
-		this.UpgradePrice = this.BeeData.UpgradePriceBase + this.BeeData.Level
+		this.UpgradePrice = (this.BeeData.UpgradePriceBase + this.BeeData.Level) * this.BeeData.UpgradePriceModifier
 		this.MaxCooldown = this.BeeData.MaxCooldownBase - (this.BeeData.Level * 0.01)
 	}
 
 	Reset()
 	{
-		this.BeeData.Level = 0
-
-		this.BeeData.BranchUpgradeId = 1
-		this.BeeData.BranchUpgrade = null
-
-		this.BeeData.Cooldown = 0
+		this.BeeData = new BeeData()
+		this.Cooldown = 0
 		this.UpdateData()
 	}
 }
