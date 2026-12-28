@@ -95,12 +95,14 @@ export default class DogManager
 			this.hunterMode = null
 	}
 
+	CanPet()
+	{
+		return this.DogData.Level > 0 && this.Cooldown >= this.MaxCooldown
+	}
+
 	PetDog()
 	{
-		if(this.DogData.Level == 0)
-			return 0;
-
-		if(this.Cooldown < this.MaxCooldown)
+		if(!this.CanPet())
 			return 0;
 
 		gameManager.MissionManager.MissionAction(new MissionAction(EMissionType.PetDog, 0, 1))

@@ -6,6 +6,8 @@ export default class BeeData
 	UpgradePriceModifier = 1
 	MaxCooldownBase = 2
 	CooldownModifier = 1
+	SpeedBase = 400//in px/s
+	SpeedModifier = 1
 	BeesAmount = 1
 	FruitPriceModifier = 1
 	FlowerCollectingTime = 2//in Hours

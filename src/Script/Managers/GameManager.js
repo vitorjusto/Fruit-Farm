@@ -99,6 +99,7 @@ export default class GameManager
 		this.fruitManager.Update(deltaTime)
 		this.flowerManager.Update(deltaTime)
 		this.BirdManager.Update(deltaTime)
+		this.BeeManager.BeeSwarm.Update(deltaTime)//Last one, so the bees are drawn in front of everything
   	}
 
 	HarvestFruits(event)

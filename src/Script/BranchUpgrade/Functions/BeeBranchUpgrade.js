@@ -43,13 +43,15 @@ export function ChangeBeeBranchUpgrade(beesManager, id)
 	//* Id: 3 (Friendly and Aggressive actions are handled in the branch behavior function)
 	if(id == 8)//More Friendly
 	{
-		beesManager.BeeData.CooldownModifier *= 1.5
+		beesManager.BeeData.CooldownModifier /= 1.25
 	}else if(id == 9)//More Aggressive
 	{
-		beesManager.BeeData.CooldownModifier *= 1.5
+		beesManager.BeeData.CooldownModifier /= 1.5
+		beesManager.BeeData.SpeedModifier *= 1.6
 	}else if(id == 10)//More Happier
 	{
 		beesManager.BeeData.BeesAmount *= 2
+		beesManager.BeeData.SpeedModifier *= 1.3
 	}
 
 	//* Gen 2
@@ -58,7 +60,7 @@ export function ChangeBeeBranchUpgrade(beesManager, id)
 	{
 		beesManager.BeeData.CooldownModifier *= 3
 		beesManager.BeeData.FlowerCollectingTime = 0
-	}else if(id == 12)//More Value
+	}else if(id == 12)//More Marketing
 	{
 		beesManager.BeeData.FruitPriceModifier *= 2
 	}else if(id == 13)//More Organized
@@ -93,14 +95,14 @@ export function GetBranchUpgradeCollection(id)
 							)
 	if(id == 3)
 		return new BranchUpgradeCollection(
-								new BranchUpgrade(8, "More Friendly", "Automatically pets the dog, but the cooldown for obtaining fruits is reduced."),
-								new BranchUpgrade(9, "More Aggressive", "Knocks down birds, but the cooldown for obtaining fruits is reduced."),
-								new BranchUpgrade(10, "More Happier", "Bees collect more fruit"),
+								new BranchUpgrade(8, "More Friendly", "Bees automatically pet the dog, but the cooldown for collecting fruits slightly increases."),
+								new BranchUpgrade(9, "More Aggressive", "Bees fly faster and knock down birds, but the cooldown for collecting fruits increases."),
+								new BranchUpgrade(10, "More Happier", "Bees fly faster and collect more fruit"),
 							)
 	if(id == 4)
 		return new BranchUpgradeCollection(
 								new BranchUpgrade(11, "More Locked In", "The cooldown decreases drastically, but flowers are not collected while you are away."),
-								new BranchUpgrade(12, "More Value", "Fruits collected by bees have a higher selling price."),
+								new BranchUpgrade(12, "More Marketing", "Fruits collected by bees have a higher selling price."),
 								new BranchUpgrade(13, "More Organized", "The time it takes to collect flowers while you are away increases slightly, and the money collected by flowers while away receives a 1.5x bonus."),
 							)
 			

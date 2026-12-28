@@ -203,9 +203,9 @@ export default function UtilityStoreBaseContainer()
 		setSelectedUpgradeValue1(ConvertMoneyNumber(gameManager.BeeManager.MaxCooldown) + "s")
 		setSelectedUpgradeNextValue1(ConvertMoneyNumber(gameManager.BeeManager.MaxCooldown - 0.01) + "s")
 
-		setSelectedUpgradeText2("-")
-		setSelectedUpgradeValue2("")
-		setSelectedUpgradeNextValue2("")
+		setSelectedUpgradeText2("Bees Speed")
+		setSelectedUpgradeValue2(ConvertMoneyNumber(gameManager.BeeManager.GetSpeed(gameManager.BeeManager.BeeData.Level)) + "px/s")
+		setSelectedUpgradeNextValue2(ConvertMoneyNumber(gameManager.BeeManager.GetSpeed(gameManager.BeeManager.BeeData.Level + 1)) + "px/s")
 
 		setSelectedUpgradePrice(ConvertMoneyNumber(gameManager.BeeManager.UpgradePrice))
 		setSelectUpgradeAction(() => onBeeUpgrade)

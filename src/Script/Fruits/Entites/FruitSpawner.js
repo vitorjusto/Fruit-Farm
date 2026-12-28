@@ -144,9 +144,14 @@ export default class FruitSpawner
 		return total
 	}
 
-	CollectFruit(priceModifier = 1)
+	GetAvailableFruits()
 	{
-		if(this.FruitsSpawned.length == 0)
+		return this.FruitsSpawned.filter(fruit => !fruit.IsTargeted)
+	}
+
+	CollectFruit(fruit, priceModifier = 1)
+	{
+		if(!this.FruitsSpawned.includes(fruit))//Already harvested by the player
 			return;
 
 		var sellingPrice = this.GetSellingPrice() * priceModifier
@@ -155,10 +160,11 @@ export default class FruitSpawner
 		gameManager.MissionManager.MissionAction(new MissionAction(EMissionType.CollectEspecificFruit, this.FruitId, 1))
 		gameManager.MissionManager.MissionAction(new MissionAction(EMissionType.FruitCollectedByBees, 0, 1))
 
+		gameManager.StatisticsManager.GlobalStats.FruitsCollectedByBees += 1
 		gameManager.StatisticsManager.GlobalStats.FruitSold(sellingPrice, 1)
 		gameManager.StatisticsManager.FruitsStats.AddFruitCollected(this.FruitName, this.BranchUpgradeId, sellingPrice, 1)
 
-		this.FruitsSpawned.shift()
+		this.FruitsSpawned = this.FruitsSpawned.filter(x => x != fruit)
 		gameManager.AddMoney(sellingPrice)
 		gameManager.PrestigeManager.AddFruitSellCount(1)
 	}

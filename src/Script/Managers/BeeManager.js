@@ -2,6 +2,7 @@ import { gameManager } from '../../App'
 import { GetBranchUpgradeCollection } from '../../Script/BranchUpgrade/Functions/BeeBranchUpgrade'
 import BeeCoffee from '../Bees/Entities/BeeCoffee'
 import BeeData from '../Bees/Entities/BeeData'
+import BeeSwarm from '../Bees/Entities/BeeSwarm'
 import { BeeBranchUpgradeBehaviorCollect } from '../Bees/Functions/BeeBranchUpgradeBehavior'
 export default class BeeManager
 {
@@ -16,6 +17,9 @@ export default class BeeManager
 		this.canvas = canvas
 
 		this.BeeCoffee = new BeeCoffee(this)
+
+		this.X = 460
+		this.Y = 350
 
 		this.Reset()
 
@@ -47,7 +51,7 @@ export default class BeeManager
 		if(!this.ImageLoaded)
 			return
 
-		this.context.drawImage(this.image, 460, 350, 128, 128)
+		this.context.drawImage(this.image, this.X, this.Y, 128, 128)
 
 		this.Cooldown += deltaTime * this.BeeCoffee.GetMultiplier() * this.BeeData.CooldownModifier
 
@@ -61,10 +65,18 @@ export default class BeeManager
 
 	CollectFruit()
 	{
-		for (let i = 0; i < gameManager.PrestigeManager.GetBeesPrestigeModifier() * this.BeeData.BeesAmount; i++)
+		const totalBees = gameManager.PrestigeManager.GetBeesPrestigeModifier() * this.BeeData.BeesAmount
+	
+		while(this.BeeSwarm.Bees.length < totalBees)
 		{
-			gameManager.StatisticsManager.GlobalStats.FruitsCollectedByBees += 1
-			gameManager.fruitManager.FruitsSpawners.toSorted(function(x, y) {return x.FruitsSpawned.length - y.FruitsSpawned.length }).toReversed()[0].CollectFruit(this.BeeData.FruitPriceModifier)
+			const spawner = gameManager.fruitManager.GetFullestSpawner()
+			const fruit = spawner.GetAvailableFruits()[0]
+		
+			if(!fruit)
+				return
+		
+			fruit.IsTargeted = true
+			this.BeeSwarm.SendBee(fruit, () => spawner.CollectFruit(fruit, this.BeeData.FruitPriceModifier))
 		}
 	}
 
@@ -89,11 +101,18 @@ export default class BeeManager
 	{
 		this.UpgradePrice = (this.BeeData.UpgradePriceBase + this.BeeData.Level) * this.BeeData.UpgradePriceModifier
 		this.MaxCooldown = this.BeeData.MaxCooldownBase - (this.BeeData.Level * 0.01)
+		this.BeeSwarm.Speed = this.GetSpeed(this.BeeData.Level)
+	}
+
+	GetSpeed(level)
+	{
+		return this.BeeData.SpeedBase * (1.01 ** level) * this.BeeData.SpeedModifier
 	}
 
 	Reset()
 	{
 		this.BeeData = new BeeData()
+		this.BeeSwarm = new BeeSwarm(this.context, this.X, this.Y)
 		this.Cooldown = 0
 		this.UpdateData()
 	}

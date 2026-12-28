@@ -35,6 +35,12 @@ export default class FruitManager
 		});
 	}
 
+	GetFullestSpawner()
+	{
+		return this.FruitsSpawners.reduce((fullest, spawner) => 
+			spawner.GetAvailableFruits().length > fullest.GetAvailableFruits().length? spawner: fullest)
+	}
+
 	HarvestFruits()
 	{
 		var total = 0

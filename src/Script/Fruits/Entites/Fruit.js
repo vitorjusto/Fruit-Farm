@@ -5,6 +5,7 @@ export default class Fruit
 	Y;
 	image;
 	ImageLoaded;
+	IsTargeted = false;//A bee is already on the way to collect it
 
 	constructor(context, x, y, fruitName)
 	{
