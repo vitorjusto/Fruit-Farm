@@ -50,7 +50,6 @@ export default class GameManager
 
 		this.money = money 
 		this.setMoney = setMoney
-		this.AddMoney(1000)
 		this.StatisticsManager = new StatisticsManager()
 
 		this.GameLoaded = false

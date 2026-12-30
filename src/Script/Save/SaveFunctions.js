@@ -3,6 +3,7 @@ import { SaveData } from "../Save/SaveData";
 import BeeData from "../Bees/Entities/BeeData";
 import TreeData from "../Tree/Entities/TreeData";
 import PrestigeData from "../Prestige/Entities/PrestigeData";
+import FruitManagerData from "../Fruits/Entites/FruitManagerData";
 import FlowerManagerData from "../Flowers/Entities/FlowerManagerData";
 import { CollectBeeOfflineProduction } from "../Bees/Functions/BeeOfflineProduction";
 
@@ -63,6 +64,7 @@ function GetSaveData()
 	saveData.StatisticsData = gameManager.StatisticsManager.GetData()
 
 	saveData.FruitsData = gameManager.fruitManager.GetFruitsData()
+	saveData.FruitManagerData = gameManager.fruitManager.FruitManagerData
 	saveData.FlowersData = gameManager.flowerManager.GetFlowersData()
 	saveData.FlowerManagerData = gameManager.flowerManager.FlowerManagerData
 
@@ -112,7 +114,8 @@ function LoadData(saveData)
 	gameManager.MissionManager.LoadData(saveData.MissionData)
 	gameManager.StatisticsManager.LoadData(saveData.StatisticsData)
 
-	//Fruit Manager
+	//Fruit Manager (the spawn areas need to be loaded before the fruits)
+	gameManager.fruitManager.FruitManagerData = Object.assign(new FruitManagerData(), saveData.FruitManagerData)
 	gameManager.fruitManager.LoadFruits(saveData.FruitsData)
 
 	//Flower Manager

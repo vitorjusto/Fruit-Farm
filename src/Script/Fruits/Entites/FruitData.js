@@ -14,6 +14,8 @@ export default class FruitData
 	FertilizerCooldown = 0//in Seconds
 	HoneyCooldown = 0//in Seconds
 
+	FruitsAmount = 0//Fruits on the tree, updated only when the game is saved
+
 	constructor(fruitId, level)
 	{
 		this.FruitId = fruitId

@@ -2,7 +2,6 @@ import { gameManager } from '../../../App'
 import { useState } from 'react'
 import Fruit from './Fruit'
 import FruitData from './FruitData'
-import Vector2 from '../../Shareds/ValueObjects/Vector2'
 import {ChangeFruitBranchUpgrade, GetBranchUpgradeCollection} from '../../BranchUpgrade/Functions/FruitBranchUpgrade'
 import MissionAction from '../../Missions/Entities/MissionAction'
 import { EMissionType } from '../../Missions/Enums/EMissionType'
@@ -17,9 +16,6 @@ export default class FruitSpawner
 	SpawnCooldown = 0;
 	MaxSpawnCooldown = 1; //In Seconds
 	FruitsSpawned = [];
-
-	MinSpawnPosition = new Vector2(200, 80)
-	TreeSize = new Vector2(800, 300)
 
 	FruitName = ''
 	Description = ''
@@ -59,6 +55,11 @@ export default class FruitSpawner
 	{
 		this.FruitData = Object.assign(new FruitData(), fruitData)
 		this.UpdateFruitsStats()
+
+		this.FruitsSpawned = []
+
+		for (let i = 0; i < this.FruitData.FruitsAmount; i++)
+			this.SpawnFruit()
 	}
 
 	GetSpawnTimer()
@@ -97,10 +98,7 @@ export default class FruitSpawner
 			this.SpawnCooldown += this.GetSpawnTimer();
 
 			if((gameManager.treeManager.TreeData.Size / this.FruitData.Size) > this.FruitsSpawned.length)
-				this.FruitsSpawned.push(new Fruit(this.context, 
-										  this.MinSpawnPosition.X + (Math.random() * this.TreeSize.X), 
-										  this.MinSpawnPosition.Y + (Math.random() * this.TreeSize.Y),
-											this.FruitName))
+				this.SpawnFruit()
 		}
 
 		this.FruitsSpawned.forEach(element => {
@@ -112,6 +110,12 @@ export default class FruitSpawner
 
 		if(this.IsHoneyActive())
 			this.FruitData.HoneyCooldown -= deltaTime;
+	}
+
+	SpawnFruit()
+	{
+		const position = gameManager.fruitManager.GetRandomSpawnPosition()
+		this.FruitsSpawned.push(new Fruit(this.context, position.X, position.Y, this.FruitName))
 	}
 
 	GetSellingPrice()

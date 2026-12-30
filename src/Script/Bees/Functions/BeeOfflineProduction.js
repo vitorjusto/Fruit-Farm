@@ -22,6 +22,8 @@ export function CollectBeeOfflineProduction(saveDate)
 	const flowersMoney = gameManager.flowerManager.GetTotalMoneyPerSecond() * flowerSeconds * beeData.FlowerCollectingBonus
 	const money = fruitsMoney + flowersMoney
 
+	gameManager.fruitManager.RemoveRandomFruits(fruits)
+
 	gameManager.AddMoney(money)
 	gameManager.StatisticsManager.GlobalStats.MoneyCollectedByBees += money
 	gameManager.StatisticsManager.GlobalStats.FruitsCollectedByBees += fruits

@@ -1,6 +1,7 @@
 import BeeData from "../Bees/Entities/BeeData"
 import BirdData from "../Birds/Entities/BirdData.Js"
 import DogData from "../Dog/Entity/DogData"
+import FruitManagerData from "../Fruits/Entites/FruitManagerData"
 import FlowerManagerData from "../Flowers/Entities/FlowerManagerData"
 import ItemsSaveData from "../Items/Entities/ItemsSaveData"
 import MissionData from "../Missions/Entities/MissionData"
@@ -24,6 +25,7 @@ export class SaveData
 		this.SeedData = new SeedsSaveData()
 
 		this.FruitsData = []//List of FruitData
+		this.FruitManagerData = new FruitManagerData()
 		this.FlowersData = []//List of FlowerData
 		this.FlowerManagerData = new FlowerManagerData()
 
