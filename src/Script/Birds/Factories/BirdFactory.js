@@ -1,5 +1,6 @@
 import { gameManager } from "../../../App"
 import Bird from "../Entities/Bird";
+import { TreeBranchUpgradeBehaviorBirdSpawn } from "../../Tree/Functions/TreeBranchUpgradeBehavior";
 
 const BIRD_IMAGES = [`/assets/Birds/BlueBird.png`, 
 					 `/assets/Birds/RedBird.png`, 
@@ -27,7 +28,7 @@ export function SpawnBird(birdHp, branchUpgradeId, rewardAmount, isImprisoned)
 	var yspeed = ((40 * Math.random()) - 20 ) * birdManager.BirdData.SpeedModifier
 	var y = 100 + (Math.random() * 200)
 
-	birdManager.Birds.push(new Bird(birdManager.context,
+	const bird = new Bird(birdManager.context,
 									birdManager.canvas,
 									x, 
 									y, 
@@ -38,7 +39,10 @@ export function SpawnBird(birdHp, branchUpgradeId, rewardAmount, isImprisoned)
 									branchUpgradeId,
 									rewardAmount,
 									isImprisoned
-							))
+							)
+
+	TreeBranchUpgradeBehaviorBirdSpawn(bird)
+	birdManager.Birds.push(bird)
 }
 
 

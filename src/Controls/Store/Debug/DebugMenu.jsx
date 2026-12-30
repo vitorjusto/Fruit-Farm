@@ -17,6 +17,7 @@ export default function DebugMenu()
   const [autoSave, setAutoSave] = useState(gameManager.AutoSave);
   const [saveInterval, setSaveInterval] = useState(gameManager.SaveInterval);
   const [showSpawnAreas, setShowSpawnAreas] = useState(gameManager.fruitManager.ShowSpawnAreas);
+  const [showPerchPoints, setShowPerchPoints] = useState(gameManager.treeManager.ShowPerchPoints);
   const [values, setValues] = useState({});
 
 	function ApplyValues()
@@ -33,6 +34,12 @@ export default function DebugMenu()
 	{
 		gameManager.fruitManager.ShowSpawnAreas = show
 		setShowSpawnAreas(show)
+	}
+
+	function TogglePerchPoints(show)
+	{
+		gameManager.treeManager.ShowPerchPoints = show
+		setShowPerchPoints(show)
 	}
 
 	function SaveSettings()
@@ -78,7 +85,10 @@ export default function DebugMenu()
 			<br/>
 			<input type="checkbox"
 			 checked={showSpawnAreas}
-        	 onChange={(e) => ToggleSpawnAreas(e.target.checked)}/>View Tree Spawn Area<br/><br/>
+        	 onChange={(e) => ToggleSpawnAreas(e.target.checked)}/>View Tree Spawn Area<br/>
+			<input type="checkbox"
+			 checked={showPerchPoints}
+        	 onChange={(e) => TogglePerchPoints(e.target.checked)}/>View Bird Perch Points<br/><br/>
 			{DEBUG_VALUES.map(x => (
 				<div key={x.Name}>
 					{x.Name} <input type="number" value={values[x.Name] ?? ''} onChange={(e) => setValues({...values, [x.Name]: e.target.value})}/>

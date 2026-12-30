@@ -6,6 +6,8 @@ import BlueSeed from '/assets/Seeds/BlueSeed.png'
 import Swal from 'sweetalert2';
 import MissionData from '../Missions/Entities/MissionData';
 
+const BASE_MISSIONS_AMOUNT = 3
+
 export default class MissionManager
 {
 
@@ -15,16 +17,31 @@ export default class MissionManager
 	{
 		this.MissionData = Object.assign(new MissionData(), missionData)
 
-		this.MissionData.Mission1 = Object.assign(new Mission(), this.MissionData.Mission1)
-		this.MissionData.Mission2 = Object.assign(new Mission(), this.MissionData.Mission2)
-		this.MissionData.Mission3 = Object.assign(new Mission(), this.MissionData.Mission3)
+		this.MissionData.Missions = this.MissionData.Missions.map(mission => Object.assign(new Mission(), mission))
+	}
+
+	// * Creates the missions of the new slots, or removes the ones without a slot (e.g. after a prestige)
+	UpdateMissionsAmount()
+	{
+		const missionsAmount = BASE_MISSIONS_AMOUNT + gameManager.treeManager.TreeData.ExtraMissions
+
+		while(this.MissionData.Missions.length < missionsAmount)
+			this.MissionData.Missions.push(this.GetNewMission())
+
+		this.MissionData.Missions.length = missionsAmount
+	}
+
+	GetNewMission()
+	{
+		return GetMission(this.MissionData.MissionsAccomplished, this.MissionData.EspecificMissionObject)
 	}
 
 	GetMissionHtml()
 	{
-		var html = this.GetMissionText(this.MissionData.Mission1, 1)
-		html += this.GetMissionText(this.MissionData.Mission2, 2)
-		html += this.GetMissionText(this.MissionData.Mission3, 3)
+		const missions = this.MissionData.Missions.map((mission, index) => this.GetMissionText(mission, index)).join('')
+
+		//The missions fill the first column, the extra ones go to the next column
+		var html = `<div style="display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-rows: repeat(${BASE_MISSIONS_AMOUNT}, auto); column-gap: 20px">${missions}</div>`
 
 		html += `
 				<div style="display: flex; flex-direction: row; justify-content: space-between;">
@@ -42,21 +59,26 @@ export default class MissionManager
 											</div>
 											
 											</div>
-					<div style="display: flex; justify-content: center; align-items: center; width: 15%" id='button4'>
+					<div style="display: flex; justify-content: center; align-items: center; width: 15%" id='giftButton'>
 						<img src="/assets/Seeds/BlueSeed.png" style="width: 32px; height: 32px"/>
 					</div>
 				</div>`
 		return html
 	}
 
-	GetMissionText(mission, missionId)
+	HasExtraMissions()
+	{
+		return this.MissionData.Missions.length > BASE_MISSIONS_AMOUNT
+	}
+
+	GetMissionText(mission, index)
 	{
 		var button = ""
 
 		if(mission.MissionCleared)
-			button = `<div class='missionButton' id='button${missionId}'>Claim</div>`
+			button = `<div class='missionButton' id='missionButton${index}'>Claim</div>`
 		else
-			button = `<p>${mission.ClearAmount}/${mission.ClearConditionAmount}</p>`
+			button = `<p>${Math.floor(mission.ClearAmount)}/${mission.ClearConditionAmount}</p>`
 
 		return `<div class="PopupSubContainerSmall PopupSubContainerAchivment"><p>${mission.Description}</p>${button}</div>`
 	}
@@ -80,27 +102,44 @@ export default class MissionManager
 							});
 	}
 
-	ClaimReward(missionId)
+	ClaimReward(index)
 	{
+		const mission = this.MissionData.Missions[index]
+
+		if(!mission.MissionCleared)
+			return
+
+		const giftPoints = gameManager.treeManager.TreeData.MissionRewardModifier
+
 		this.MissionData.MissionsAccomplished += 1
-		this.MissionData.GiftPoints += 1
+		this.MissionData.GiftPoints += giftPoints
 		gameManager.StatisticsManager.GlobalStats.MissionsAccomplished = this.MissionData.MissionsAccomplished
 
-		if(missionId == 1)
-			this.MissionData.Mission1 = GetMission(this.MissionData.MissionsAccomplished, this.MissionData.EspecificMissionObject);
-		if(missionId == 2)
-			this.MissionData.Mission2 = GetMission(this.MissionData.MissionsAccomplished, this.MissionData.EspecificMissionObject);
-		if(missionId == 3)
-			this.MissionData.Mission3 = GetMission(this.MissionData.MissionsAccomplished, this.MissionData.EspecificMissionObject);
+		this.MissionData.Missions[index] = this.GetNewMission()
+
+		return this.ShowReward(mission, giftPoints)
+	}
+
+	ShowReward(mission, giftPoints)
+	{
+		return Swal.fire({
+			title: 'Mission completed!',
+			icon: 'success',
+			html: `
+				<p>${mission.Description}</p>
+				<div class="PopupSubContainerSmall PopupSubContainerAchivment"><p>Gift points</p><p>+${giftPoints}</p></div>`,
+			confirmButtonText: 'OK',
+			background: 'var(--container)',
+			color: 'var(--text-white)',
+			confirmButtonColor: 'var(--button-background-color)',
+		})
 	}
 
 	MissionAction(missionAction)
 	{
-		if(missionAction.Type == this.MissionData.Mission1.Type)
-			this.MissionData.Mission1.Update(missionAction)
-		if(missionAction.Type == this.MissionData.Mission2.Type)
-			this.MissionData.Mission2.Update(missionAction)
-		if(missionAction.Type == this.MissionData.Mission3.Type)
-			this.MissionData.Mission3.Update(missionAction)
+		this.MissionData.Missions.forEach(mission => {
+			if(missionAction.Type == mission.Type)
+				mission.Update(missionAction)
+		});
 	}
 }

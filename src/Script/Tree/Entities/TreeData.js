@@ -7,7 +7,10 @@ export default class TreeData
 
 	SellingPriceModifier = 1
 	UpgradePriceModifier = 1
-	NerfSeasonalFruits = false
+	SeasonalCooldownModifier = 1
+
+	MissionRewardModifier = 1
+	ExtraMissions = 0
 
 	BranchUpgradeId = 1
 	BranchUpgrade = null

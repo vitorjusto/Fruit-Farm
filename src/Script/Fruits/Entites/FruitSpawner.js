@@ -76,7 +76,7 @@ export default class FruitSpawner
 		if(this.Period == gameManager.PrestigeManager.PrestigeData.CurrentPeriod && this.Season == gameManager.PrestigeManager.PrestigeData.CurrentSeason)//Double good condition
 			result /= 2
 
-		return gameManager.treeManager.TreeData.NerfSeasonalFruits? result * 3: result;
+		return result * gameManager.treeManager.TreeData.SeasonalCooldownModifier;
 	}
 
 	IsRegularFruit()

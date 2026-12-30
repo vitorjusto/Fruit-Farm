@@ -44,30 +44,19 @@ export default function Hud({money, greenSeed, orangeSeed, blueSeed, pinkSeed, g
 					title: 'Current Missions',
 					icon: "info",
 					html: gameManager.MissionManager.GetMissionHtml(),
+					width: gameManager.MissionManager.HasExtraMissions()? '64em': '32em',
 					confirmButtonText: 'Ok',
 					background:'var(--container)',
 					color: 'var(--text-white)',
 					confirmButtonColor: 'var(--button-background-color)',
 					didOpen: () => {
-		  				  var button = document.getElementById('button1')
-						  
-						  if(button)
-							button.addEventListener('click', () => {gameManager.MissionManager.ClaimReward(1); onMissionClick()});
+						gameManager.MissionManager.MissionData.Missions.forEach((mission, index) => {
+							document.getElementById(`missionButton${index}`)
+								?.addEventListener('click', () => {gameManager.MissionManager.ClaimReward(index)?.then(onMissionClick)})
+						})
 
-		  				  button = document.getElementById('button2')
-						  
-						  if(button)
-							button.addEventListener('click', () => {gameManager.MissionManager.ClaimReward(2); onMissionClick()});
-
-		  				  button = document.getElementById('button3')
-						  
-						  if(button)
-							button.addEventListener('click', () => {gameManager.MissionManager.ClaimReward(3); onMissionClick()});
-
-		  				  button = document.getElementById('button4')
-						  
-						  if(button)
-							button.addEventListener('click', () => {gameManager.MissionManager.ClaimGift()});
+						document.getElementById('giftButton')
+							?.addEventListener('click', () => {gameManager.MissionManager.ClaimGift()})
 		  				}
 				  });
 	}

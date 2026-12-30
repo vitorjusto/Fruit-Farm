@@ -37,15 +37,27 @@ export default class FlowerManager
 
 	AddFlower(newFlowerInfo)
 	{
-		if(gameManager.money < newFlowerInfo.Value)
+		const price = this.GetPurchasePrice(newFlowerInfo)
+
+		if(gameManager.money < price)
 			return -1;
 
-		gameManager.AddMoney(-newFlowerInfo.Value)
+		gameManager.AddMoney(-price)
 
 		var newFlower = this.PlantFlower(newFlowerInfo)
 
 		gameManager.StatisticsManager.GlobalStats.FlowersPurshased += 1
 		return newFlower.Id
+	}
+
+	GetPurchasePrice(flowerInfo)
+	{
+		return flowerInfo.Value * this.FlowerManagerData.PurchasePriceModifier
+	}
+
+	UpdateData()
+	{
+		this.Flowers.forEach(flower => flower.UpdateData())
 	}
 
 	PlantFlower(flowerInfo)

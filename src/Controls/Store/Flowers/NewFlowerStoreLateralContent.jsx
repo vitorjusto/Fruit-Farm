@@ -20,7 +20,7 @@ function NewFlowerButton(props)
 				<img src={flower} width={32} height={32} alt="Descrição da imagem" style={{ imageRendering: 'pixelated' }}  />
 				{props.newFlowerContent.FlowerName}
 			</div>
-			<div>${props.newFlowerContent.Value}</div>
+			<div>${gameManager.flowerManager.GetPurchasePrice(props.newFlowerContent)}</div>
 		</div>
 	)
 }

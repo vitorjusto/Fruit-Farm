@@ -10,6 +10,7 @@ export default class Bird
 	context;
 	X;
 	Y;
+	Perch = null;
 
 	constructor(context, canvas, x, y, xSpeed, ySpeed, image, hp, branchUpgradeId, seedAmount, isImprisoned)
 	{
@@ -53,6 +54,25 @@ export default class Bird
 		if(!this.ImageLoaded)
 			return;
 
+		this.Perch?.Update(deltaTime)
+
+		if(!this.Perch?.IsLanded)
+			this.Fly(deltaTime)
+
+		if(this.DamageAnimationFrame > 0)
+			this.DamageAnimationFrame -= deltaTime *300
+
+		if(this.DamageAnimationFrame < 0)
+			this.DamageAnimationFrame = 0
+
+		this.DrawImage()
+
+		if(this.X < -200 || this.X > this.canvas.width + 200)
+			this.queueDespawn = true;
+	}
+
+	Fly(deltaTime)
+	{
 		this.AnimationCooldown -= deltaTime
 
 		if(this.AnimationCooldown <= 0)
@@ -61,19 +81,8 @@ export default class Bird
 			this.AnimationCooldown+= 0.2
 		}
 
-		if(this.DamageAnimationFrame > 0)
-			this.DamageAnimationFrame -= deltaTime *300
-
-		if(this.DamageAnimationFrame < 0)
-			this.DamageAnimationFrame = 0
-
 		this.X += this.xSpeed * deltaTime
 		this.Y += this.ySpeed * deltaTime
-
-		this.DrawImage()
-
-		if(this.X < -200 || this.X > this.canvas.width + 200)
-			this.queueDespawn = true;
 	}
 
 	DrawImage()

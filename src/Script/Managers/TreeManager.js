@@ -2,10 +2,21 @@ import { gameManager } from '../../App'
 import { ESeason } from '../Fruits/Enums/FruitsEnums'
 import { GetBranchUpgradeCollection } from '../../Script/BranchUpgrade/Functions/TreeBranchUpgrade'
 import TreeData from '../Tree/Entities/TreeData'
+import Vector2 from '../Shareds/ValueObjects/Vector2'
 
 export default class TreeManager
 {
 	TreeData = new TreeData()
+
+	// * Points where the birds can land (More Nests), the feet of the bird stay on the point
+	PerchPoints = [
+		new Vector2(490, 260),
+		new Vector2(535, 215),
+		new Vector2(600, 200),
+		new Vector2(665, 215),
+		new Vector2(710, 260),
+	]
+	ShowPerchPoints = false//Debug
 
 	constructor(context, canvas)
 	{
@@ -49,6 +60,18 @@ export default class TreeManager
 			this.TreeData.ManureCooldown -= deltaTime
 	}
 
+	DrawPerchPoints()
+	{
+		if(!this.ShowPerchPoints)
+			return
+
+		this.context.fillStyle = 'red'
+
+		this.PerchPoints.forEach(point => {
+			this.context.fillRect(point.X - 4, point.Y - 4, 8, 8)
+		});
+	}
+
 	GetCurrentSeasonColor()
 	{
 		if(gameManager.PrestigeManager.PrestigeData.CurrentSeason == ESeason.Summer)
@@ -76,7 +99,7 @@ export default class TreeManager
 
 		this.TreeData.FruitSpawnModifier += 0.01
 
-		if(this.TreeData.Level == 25)
+		if(this.TreeData.Level == 25 || this.TreeData.Level == 50)
 			this.TreeData.BranchUpgrade = GetBranchUpgradeCollection(this.TreeData.BranchUpgradeId)
 	}
 

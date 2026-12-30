@@ -102,6 +102,7 @@ export default class GameManager
 		this.BirdManager.Update(deltaTime)
 		this.BeeManager.BeeSwarm.Update(deltaTime)//After everything, so the bees are drawn in front
 		this.RewardPopupManager.Update(deltaTime)
+		this.treeManager.DrawPerchPoints()
   	}
 
 	HarvestFruits(event)

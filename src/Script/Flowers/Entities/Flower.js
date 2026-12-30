@@ -3,6 +3,11 @@ import { gameManager } from '../../../App'
 import { EMissionType } from '../../Missions/Enums/EMissionType';
 import MissionAction from '../../Missions/Entities/MissionAction';
 import FlowerData from './FlowerData';
+
+// * One position for each flower slot
+const FLOWER_POSITIONS_X = [650, 480, 740, 390, 830, 300, 920, 210, 1010, 120, 1100]
+const FLOWER_POSITION_Y = 480
+
 export default class Flower
 {
 	MoneyPerSecond=0.5;
@@ -23,15 +28,8 @@ export default class Flower
 		this.UpdateData()
 		this.ChangeImage(this.FlowerData.Level)
 
-		if(this.Id == 1)
-		{
-			this.X = 650;
-			this.Y = 480;
-		}else if(this.Id == 2)
-		{
-			this.X = 480;
-			this.Y = 480;
-		}
+		this.X = FLOWER_POSITIONS_X[this.Id - 1]
+		this.Y = FLOWER_POSITION_Y
 
     	this.butterflyImage = new Image();
    		this.butterflyImage.src = `/assets/Item/Butterfly.png`;
@@ -50,7 +48,7 @@ export default class Flower
 	UpdateData()
 	{
 		this.SellingPrice = this.BaseUpgradePrice * (this.FlowerData.Level == 1? 0.6: 1.01 ** this.FlowerData.Level)
-		this.UpgradePrice = this.BaseUpgradePrice * (1.11 ** this.FlowerData.Level)
+		this.UpgradePrice = this.BaseUpgradePrice * gameManager.flowerManager.FlowerManagerData.UpgradePriceModifier * (1.11 ** this.FlowerData.Level)
 		this.MoneyPerSecond = this.BaseMoneyPerSeconds * this.FlowerData.Level
 	}
 
@@ -91,7 +89,7 @@ export default class Flower
 
 	GetMoneyPerSecond()
 	{
-		return this.MoneyPerSecond * gameManager.PrestigeManager.GetflowerValuePrestigeModifier() * (this.IsButterflyActive()? 2: 1)
+		return this.MoneyPerSecond * gameManager.PrestigeManager.GetflowerValuePrestigeModifier() * gameManager.flowerManager.FlowerManagerData.MoneyModifier * (this.IsButterflyActive()? 2: 1)
 	}
 
 	Update(deltaTime)
